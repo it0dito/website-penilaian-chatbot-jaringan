@@ -1,0 +1,9 @@
+{
+  "name": "website-penilaian-chatbot-jaringan",
+  "version": "1.0.0",
+  "description": "Aplikasi Web Evaluasi Relevansi Jawaban Chatbot RAG Jaringan Komputer dengan Supabase & Tailwind CSS",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  }
+}

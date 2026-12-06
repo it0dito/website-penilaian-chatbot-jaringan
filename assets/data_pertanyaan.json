@@ -1,0 +1,570 @@
+[
+  {
+    "kode_soal": "JARKOM-001",
+    "urutan": 1,
+    "matkul": "Jaringan Komputer",
+    "pertanyaan": "Apa perbedaan mendasar antara fungsi Access Port dan Trunk Port dalam konfigurasi VLAN pada sebuah switch?",
+    "jawaban": "**Perbedaan utama Access Port vs. Trunk Port**\n\n| Aspek | Access Port | Trunk Port |\n|-------|--------------|------------|\n| **Jumlah VLAN yang dibawa** | Hanya **satu** VLAN yang ditetapkan. | Membawa **banyak** VLAN sekaligus (sesuai daftar yang di‑allow). |\n| **Tagging** | Tidak melakukan tagging; semua frame dianggap milik VLAN yang sudah dipetakan ke port. | Menggunakan **802.1Q tagging** untuk menandai tiap frame dengan ID VLAN‑nya. |\n| **Tujuan koneksi** | Di‑hubungkan ke perangkat akhir (komputer, laptop, printer, dsb.) yang tidak menyadari VLAN. | Digunakan sebagai **backbone** antar‑switch atau switch‑ke‑router. |\n| **Pembatasan** | Hanya dapat ditetapkan ke satu VLAN; tidak dapat berfungsi sebagai trunk. | Dapat mengangkut semua VLAN yang di‑configure; biasanya di‑set “allowed VLANs”. |\n\nSingkatnya, **Access Port** mengirim/terima trafik satu VLAN tanpa tag, cocok untuk perangkat akhir, sedangkan **Trunk Port** mengirim/terima banyak VLAN dengan tag 802.1Q, cocok untuk menghubungkan perangkat jaringan (switch‑to‑switch, switch‑to‑router).",
+    "status_generasi": "ok"
+  },
+  {
+    "kode_soal": "JARKOM-002",
+    "urutan": 2,
+    "matkul": "Jaringan Komputer",
+    "pertanyaan": "Mengapa Switch dinilai lebih efisien dan aman dibandingkan Hub dalam mengelola lalu lintas data di jaringan?",
+    "jawaban": "**Alasan Switch lebih efisien dan aman dibandingkan Hub**\n\n1. **Operasi pada layer yang berbeda**  \n   - **Hub** bekerja pada **Layer 1 (Physical)** dan mengirimkan setiap frame ke **semua port (broadcast)**.  \n   - **Switch** beroperasi pada **Layer 2 (Data Link)**, membaca **alamat MAC** dan mengirimkan frame hanya ke **port tujuan (unicast)**.\n\n2. **Efisiensi lalu lintas**  \n   - Karena hub meng‑broadcast, semua perangkat menerima semua frame, sehingga **bandwidth terpakai secara tidak efisien** dan **collision** sering terjadi.  \n   - Switch meng‑forward frame secara selektif, menciptakan **jalur komunikasi penuh (full‑duplex)** antar perangkat, sehingga **collision jarang terjadi** dan **bandwidth dimanfaatkan optimal**.\n\n3. **Keamanan**  \n   - Pada hub, semua data dapat dilihat oleh semua perangkat, sehingga **risiko penyadapan tinggi**.  \n   - Switch mengirimkan data hanya ke perangkat yang dituju, memberikan **tingkat keamanan lebih tinggi**. Selain itu, fitur **VLAN** pada switch memungkinkan **segmentasi jaringan**, memisahkan lalu lintas antar grup perangkat dan menambah kontrol keamanan.\n\nDengan kemampuan **unicast forwarding**, **full‑duplex**, **pengurangan collision**, dan **segmentasi VLAN**, switch secara signifikan meningkatkan efisiensi penggunaan bandwidth serta memberikan keamanan yang lebih baik dibandingkan hub.",
+    "status_generasi": "ok"
+  },
+  {
+    "kode_soal": "JARKOM-003",
+    "urutan": 3,
+    "matkul": "Jaringan Komputer",
+    "pertanyaan": "Apa kelebihan dan kekurangan utama dari penggunaan topologi jaringan Mesh?",
+    "jawaban": "**Kelebihan Topologi Mesh**\n\n1. **Reliabilitas tinggi** – Setiap perangkat terhubung langsung ke semua perangkat lain, sehingga terdapat banyak jalur alternatif. Jika satu link atau node gagal, lalu lintas dapat dialihkan lewat jalur lain tanpa memutuskan komunikasi.  \n2. **Ketersediaan dan redundansi** – Memastikan jaringan tetap beroperasi (misalnya pada WAN atau sistem kontrol kritis seperti pembangkit listrik).  \n3. **Performansi baik untuk trafik berat** – Karena jalur langsung, latensi dapat lebih rendah dibandingkan topologi yang harus melewati banyak hop.\n\n**Kekurangan Topologi Mesh**\n\n1. **Biaya kabel dan perangkat tinggi** – Membutuhkan kabel (atau link nirkabel) yang sangat banyak, terutama pada jaringan dengan banyak node.  \n2. **Instalasi & konfigurasi kompleks** – Menyusun dan mengelola semua koneksi memerlukan perencanaan serta konfigurasi yang rumit.  \n3. **Skalabilitas terbatas** – Menambah node baru berarti menambah koneksi ke semua node yang sudah ada, sehingga beban kerja dan biaya meningkat secara eksponensial.  \n4. **Pemeliharaan sulit** – Mengidentifikasi dan memperbaiki masalah pada jaringan yang sangat terhubung dapat memakan waktu.",
+    "status_generasi": "ok"
+  },
+  {
+    "kode_soal": "JARKOM-004",
+    "urutan": 4,
+    "matkul": "Jaringan Komputer",
+    "pertanyaan": "Jelaskan perbedaan antara Jaringan Pribadi (Private Network) dan Jaringan Publik (Public Network) beserta contohnya!",
+    "jawaban": "**Jaringan Pribadi (Private Network)**  \n- Dikelola oleh satu organisasi atau individu untuk keperluan internalnya.  \n- Akses terbatas hanya bagi pengguna yang berwenang.  \n- **Contoh:** jaringan LAN di kantor, jaringan rumah (Wi‑Fi pribadi), atau jaringan data center milik perusahaan.\n\n**Jaringan Publik (Public Network)**  \n- Dapat diakses oleh banyak pengguna dan biasanya menjadi bagian dari infrastruktur telekomunikasi yang lebih luas.  \n- Tidak dimiliki atau dikelola secara eksklusif oleh satu entitas.  \n- **Contoh:** internet (jaringan publik terbesar), hotspot Wi‑Fi publik di kafe atau bandara.",
+    "status_generasi": "ok"
+  },
+  {
+    "kode_soal": "JARKOM-005",
+    "urutan": 5,
+    "matkul": "Jaringan Komputer",
+    "pertanyaan": "Apa fungsi dari perintah `ip route 0.0.0.0 0.0.0.0 [Next-Hop IP]` dalam konfigurasi routing pada router?",
+    "jawaban": "Perintah **`ip route 0.0.0.0 0.0.0.0 [Next‑Hop IP]`** membuat **default route** (gateway of last resort) pada router.  \n\n- **0.0.0.0 0.0.0.0** menandakan “semua jaringan yang tidak ada di tabel routing”.  \n- **[Next‑Hop IP]** adalah alamat IP interface router yang berada di jaringan lain dan akan menjadi jalur keluar untuk semua paket yang tujuan‑nya tidak dikenali secara spesifik.  \n\nDengan kata lain, bila router tidak menemukan rute yang lebih spesifik untuk sebuah paket, paket tersebut akan diteruskan ke alamat Next‑Hop yang ditentukan oleh perintah ini. Ini biasanya dipakai untuk mengarahkan lalu lintas ke ISP atau ke router lain yang memiliki koneksi ke internet.",
+    "status_generasi": "ok"
+  },
+  {
+    "kode_soal": "JARKOM-006",
+    "urutan": 6,
+    "matkul": "Jaringan Komputer",
+    "pertanyaan": "Bagaimana pemetaan penggabungan lapisan-lapisan pada model OSI (7 lapisan) ke dalam model TCP/IP (4 lapisan)?",
+    "jawaban": "**Pemetaan Lapisan OSI → TCP/IP**\n\n| Lapisan OSI (7)                     | Lapisan TCP/IP (4) | Penjelasan singkat |\n|-------------------------------------|--------------------|--------------------|\n| **Aplikasi, Presentasi, Sesi**      | **Application**    | Ketiga lapisan atas OSI digabung menjadi satu lapisan aplikasi pada TCP/IP (misalnya HTTP, SMTP, DNS). |\n| **Transportasi**                    | **Transport**      | Menangani end‑to‑end delivery dengan protokol TCP dan UDP. |\n| **Jaringan**                        | **Internet**       | Bertanggung jawab atas routing dan pengalamatan (IP, ICMP, dll.). |\n| **Data Link + Fisik**               | **Network Access** (atau **Link**) | Menggabungkan fungsi lapisan data link dan fisik untuk mengakses media jaringan (Ethernet, Wi‑Fi, dll.). |\n\nJadi, model TCP/IP menyederhanakan 7 lapisan OSI menjadi 4 lapisan dengan menggabungkan lapisan‑lapisan teratas menjadi **Application**, serta menggabungkan lapisan **Data Link** dan **Physical** menjadi **Network Access**.",
+    "status_generasi": "ok"
+  },
+  {
+    "kode_soal": "JARKOM-007",
+    "urutan": 7,
+    "matkul": "Jaringan Komputer",
+    "pertanyaan": "Dalam konfigurasi Access Control List (ACL) pada router, apa perbedaan antara penempatan trafik inbound (in) dan outbound (out) pada sebuah interface?",
+    "jawaban": "**Perbedaan penempatan trafik inbound (in) dan outbound (out) pada sebuah interface router**\n\n| Aspek | Inbound (in) | Outbound (out) |\n|-------|--------------|----------------|\n| **Arah paket** | Paket **masuk** ke dalam interface router. | Paket **keluar** dari interface router menuju jaringan lain. |\n| **Cara kerja ACL** | ACL yang diterapkan pada *in* memeriksa paket saat pertama kali tiba di interface tersebut, sebelum paket diproses lebih lanjut. | ACL yang diterapkan pada *out* memeriksa paket saat akan **dikeluarkan** dari interface, setelah paket melewati proses routing. |\n| **Contoh pada topologi** | Paket dari client masuk lewat interface **Se2/0** → trafik inbound pada Se2/0. | Paket yang sudah melewati router dan keluar lewat interface **Fa0/0** menuju server → trafik outbound pada Fa0/0. |\n\nJadi, **penempatan “in”** digunakan untuk memfilter **trafik yang datang ke interface**, sedangkan **penempatan “out”** digunakan untuk memfilter **trafik yang meninggalkan interface**. Pemilihan penempatan tergantung pada arah trafik yang ingin Anda kontrol.",
+    "status_generasi": "ok"
+  },
+  {
+    "kode_soal": "JARKOM-008",
+    "urutan": 8,
+    "matkul": "Jaringan Komputer",
+    "pertanyaan": "Mengapa jumlah maksimal bit yang dapat digunakan untuk Network ID dalam aturan pembuatan subnet mask dibatasi hanya sampai 30 bit (/30)?",
+    "jawaban": "**Jawaban singkat**\n\nDalam IPv4, dua nilai khusus pada bagian *host ID* tidak dapat dipakai untuk host nyata:\n\n1. **Semua bit host = 0** → alamat *network* (identitas jaringan).  \n2. **Semua bit host = 1** → alamat *broadcast* (digunakan untuk mengirim ke semua host pada jaringan).\n\nJika hanya **1 bit** yang disisakan untuk host ID, kombinasi `0` dan `1` sudah dipakai untuk network + broadcast, sehingga **tidak ada alamat host yang dapat digunakan**. Karena itu setidaknya **2 bit** harus disediakan untuk host, yang memberi 2² − 2 = 2 alamat host yang dapat dipakai (misalnya pada subnet /30).\n\nMaka batas maksimum bit yang dapat dialokasikan ke **Network ID** adalah:\n\n\\[\n32\\ \\text{bit total} - 2\\ \\text{bit host minimum} = 30\\ \\text{bit}\n\\]\n\nJadi, aturan subnet mask membatasi Network ID sampai **/30** agar setiap subnet tetap memiliki minimal dua alamat host yang dapat dipakai.",
+    "status_generasi": "ok"
+  },
+  {
+    "kode_soal": "JARKOM-009",
+    "urutan": 9,
+    "matkul": "Jaringan Komputer",
+    "pertanyaan": "Apa fungsi dari kabel khusus jenis Rollover (Kabel Konsol) dan bagaimana karakteristik susunan pinnya?",
+    "jawaban": "**Fungsi Kabel Rollover (Kabel Konsol)**  \n- Digunakan untuk menghubungkan antarmuka serial EIA‑TIA‑232 pada host (misalnya PC) ke port konsol serial pada perangkat jaringan Cisco (router, switch).  \n- Memungkinkan administrator melakukan konfigurasi, manajemen, atau troubleshooting perangkat melalui terminal console.\n\n**Karakteristik Susunan Pin**  \n- Kabel ini memiliki 8 konduktor yang dipasang secara **terbalik** pada kedua ujungnya.  \n- Urutan pin pada satu ujung adalah kebalikan lengkap dari ujung lainnya:  \n\n| Pin ujung A | Pin ujung B |\n|-------------|-------------|\n| 1 | 8 |\n| 2 | 7 |\n| 3 | 6 |\n| 4 | 5 |\n| 5 | 4 |\n| 6 | 3 |\n| 7 | 2 |\n| 8 | 1 |\n\n- Karena pembalikan total ini, kabel rollover dapat dibuat dengan mudah dari kabel straight‑through biasa hanya dengan membalik urutan pin pada salah satu ujung.",
+    "status_generasi": "ok"
+  },
+  {
+    "kode_soal": "JARKOM-010",
+    "urutan": 10,
+    "matkul": "Jaringan Komputer",
+    "pertanyaan": "Bagaimana cara kerja protokol routing dinamis OSPF (Open Shortest Path First) dalam menentukan jalur pengiriman data terbaik?",
+    "jawaban": "**Cara kerja OSPF dalam menentukan jalur terbaik**\n\n1. **Pertukaran informasi link‑state (LSA)**  \n   - Setiap router OSPF mengirimkan *Link‑State Advertisement* (LSA) ke semua router dalam **area** yang sama.  \n   - LSA berisi status link (biaya, status up/down, tipe jaringan, dsb.).\n\n2. **Membangun peta topologi**  \n   - Semua router yang menerima LSA menyimpan data tersebut dalam *link‑state database* dan menyusun **peta topologi jaringan** lengkap untuk area tersebut.\n\n3. **Perhitungan jalur terpendek**  \n   - Router menjalankan **algoritma Dijkstra** pada peta topologi untuk menghitung jalur terpendek dari dirinya ke setiap jaringan tujuan.  \n   - Biaya tiap link (biasanya berbasis bandwidth) menjadi bobot dalam perhitungan; jalur dengan total biaya terendah dipilih sebagai **jalur terbaik**.\n\n4. **Pembaruan tabel routing**  \n   - Hasil perhitungan Dijkstra dimasukkan ke dalam tabel routing, sehingga paket data selanjutnya diarahkan melalui jalur yang telah dipilih.\n\n5. **Fitur tambahan**  \n   - **Area**: jaringan besar dibagi menjadi area‑area kecil untuk mengurangi beban pertukaran LSA dan mempercepat konvergensi.  \n   - **VLSM**: OSPF mendukung subnet mask yang bervariasi, sehingga biaya link dapat disesuaikan dengan kebutuhan.\n\nDengan cara ini, OSPF secara otomatis dan cepat menemukan serta mempertahankan jalur pengiriman data yang paling efisien di jaringan besar dan dinamis.",
+    "status_generasi": "ok"
+  },
+  {
+    "kode_soal": "JARKOM-011",
+    "urutan": 11,
+    "matkul": "Jaringan Komputer",
+    "pertanyaan": "Berapa jumlah subnet dan jumlah host valid per subnet yang dihasilkan dari alamat jaringan kelas C 192.168.1.0/26, serta sebutkan blok subnet-nya?",
+    "jawaban": "**Jumlah subnet:** 4  \n**Host yang dapat dipakai per subnet:** 2⁶ − 2 = 62 host  \n\n**Blok‑blok subnet (dengan alamat jaringan, rentang host, dan broadcast):**\n\n| No | Alamat jaringan | Rentang host yang valid | Broadcast |\n|----|----------------|------------------------|-----------|\n| 1 | 192.168.1.0/26   | 192.168.1.1 – 192.168.1.62   | 192.168.1.63 |\n| 2 | 192.168.1.64/26  | 192.168.1.65 – 192.168.1.126 | 192.168.1.127 |\n| 3 | 192.168.1.128/26 | 192.168.1.129 – 192.168.1.190| 192.168.1.191 |\n| 4 | 192.168.1.192/26 | 192.168.1.193 – 192.168.1.254| 192.168.1.255 |\n\nJadi, dengan subnet mask **/26 (255.255.255.192)** pada jaringan kelas C 192.168.1.0, terbentuk **4 subnet**, masing‑masing menyediakan **62 alamat host yang dapat dipakai**.",
+    "status_generasi": "ok"
+  },
+  {
+    "kode_soal": "JARKOM-012",
+    "urutan": 12,
+    "matkul": "Jaringan Komputer",
+    "pertanyaan": "Apa perbedaan sifat dan mekanisme kerja antara protokol TCP (Transmission Control Protocol) dan UDP (User Datagram Protocol) pada lapisan Transport?",
+    "jawaban": "**Perbedaan sifat dan mekanisme kerja TCP vs UDP pada lapisan Transport**\n\n| Aspek | TCP (Transmission Control Protocol) | UDP (User Datagram Protocol) |\n|-------|--------------------------------------|------------------------------|\n| **Tipe layanan** | Connection‑oriented (membutuhkan handshake sebelum pertukaran data) | Connection‑less (tidak ada handshake, data dikirim langsung) |\n| **Keandalan** | Menjamin pengiriman data yang **reliable**: melakukan deteksi kesalahan, **acknowledgement**, dan **retransmisi** bila paket hilang atau rusak | Tidak menjamin pengiriman; tidak ada acknowledgement, tidak ada retransmisi, tidak ada urutan paket |\n| **Urutan data** | **Sequencing** – paket dikirim dan diterima secara berurutan (byte‑stream service) | **Non‑sequencing** – paket dapat tiba dalam urutan apa saja atau tidak tiba sama sekali |\n| **Kontrol aliran & kongesti** | Menggunakan mekanisme kontrol aliran (window) dan kontrol kongesti | Tidak ada kontrol aliran atau kongesti |\n| **Kecepatan / overhead** | Overhead lebih besar karena tiga‑way handshake, header lebih besar, dan proses kontrol | Overhead minimal; header lebih kecil, sehingga **lebih cepat** dan menggunakan bandwidth lebih sedikit |\n| **Kegunaan umum** | Aplikasi yang memerlukan integritas data tinggi (web, email, file transfer, SSH) | Aplikasi yang mengutamakan kecepatan dan toleran terhadap kehilangan data (streaming audio/video, DNS, VoIP) |\n\nSingkatnya, **TCP** memberikan layanan transport yang **andal dan teratur** dengan biaya overhead yang lebih tinggi, sedangkan **UDP** menawarkan layanan **cepat, ringan, dan tidak terjamin**—cocok untuk aplikasi real‑time yang dapat mentolerir kehilangan paket.",
+    "status_generasi": "ok"
+  },
+  {
+    "kode_soal": "NIRKABEL-001",
+    "urutan": 13,
+    "matkul": "Jaringan Nirkabel",
+    "pertanyaan": "Apa perbedaan mendasar antara kebijakan Mandatory Access Control (MAC) dan Discretionary Access Control (DAC)?",
+    "jawaban": "**Perbedaan mendasar antara MAC dan DAC**\n\n| Aspek | Mandatory Access Control (MAC) | Discretionary Access Control (DAC) |\n|-------|--------------------------------|------------------------------------|\n| **Dasar keputusan** | Menggunakan **label keamanan** (contoh: *confidential*, *secret*) yang diberikan secara **wajib** kepada semua subjek dan objek. | Menggunakan **identitas subjek** (user) dan hak‑akses yang diberikan **oleh pemilik** objek secara **diskresioner**. |\n| **Siapa yang mengatur** | Kebijakan ditetapkan dan dipaksa oleh **sistem**; pengguna tidak dapat mengubah hak akses. | Pemilik atau pembuat objek dapat **menentukan** siapa yang boleh mengaksesnya (misalnya dengan meng‑grant permission). |\n| **Kontrol** | **Terpusat** dan tidak dapat diubah oleh pengguna; cocok untuk lingkungan dengan keamanan tinggi (militer, pemerintah). | **Terdesentralisasi**; fleksibel untuk kebutuhan bisnis yang memerlukan pemberian hak secara bebas. |\n| **Implikasi keamanan** | Lebih ketat, mengurangi risiko kebocoran karena hak tidak dapat disebar secara sembarangan. | Lebih mudah disalahgunakan karena pemilik dapat memberi hak akses secara sembarangan. |\n\nSingkatnya, **MAC** mengandalkan label keamanan yang dipaksakan oleh sistem, sedangkan **DAC** mengandalkan keputusan pemilik objek yang bersifat discretionary.",
+    "status_generasi": "ok"
+  },
+  {
+    "kode_soal": "NIRKABEL-002",
+    "urutan": 14,
+    "matkul": "Jaringan Nirkabel",
+    "pertanyaan": "Mengapa dalam instalasi jaringan nirkabel jarak jauh (Line of Sight), area 1st Fresnel Zone harus dijaga agar tetap bersih dari hambatan seperti pohon atau gedung?",
+    "jawaban": "Area **1st Fresnel Zone** merupakan bagian ruang di sekitar jalur lurus (Line of Sight) yang dilalui gelombang radio. Jika ada objek (pohon, gedung, kontur tanah) masuk ke zona ini, gelombang akan mengalami **difraksi** sehingga energi sinyal tersebar dan **redaman** terjadi. Akibatnya daya terima menurun, kualitas link menurun, dan jarak efektif menjadi lebih pendek.  \n\nOleh karena itu, untuk menjaga performa maksimal pada sambungan nirkabel jarak jauh, idealnya **60 %–80 %** area 1st Fresnel Zone harus **bebas hambatan**, sehingga gelombang dapat melewati jalur dengan kehilangan energi yang minimal.",
+    "status_generasi": "ok"
+  },
+  {
+    "kode_soal": "NIRKABEL-003",
+    "urutan": 15,
+    "matkul": "Jaringan Nirkabel",
+    "pertanyaan": "Bagaimana cara kerja metode Time Division Duplex (TDD) pada WiMAX dalam mengatur lalu lintas pengiriman dan penerimaan data?",
+    "jawaban": "**Cara kerja Time Division Duplex (TDD) pada WiMAX**\n\n1. **Frekuensi tunggal** – WiMAX memakai satu kanal radio untuk **mengirim** (uplink) dan **menerima** (downlink) data.  \n2. **Pembagian waktu** – Kanal tersebut dibagi menjadi slot‑slot waktu yang sangat pendek.  \n   * Pada satu slot, perangkat **mengirim** data ke jaringan (uplink).  \n   * Pada slot berikutnya, perangkat **menerima** data dari jaringan (downlink).  \n3. **Pergantian cepat** – Pergantian antara slot uplink dan downlink terjadi begitu cepat sehingga pengguna merasakan komunikasi seolah‑olah bersamaan.  \n4. **Fleksibilitas alokasi** – Sistem dapat menyesuaikan proporsi slot uplink vs. downlink sesuai kebutuhan aplikasi (misalnya lebih banyak slot untuk upload saat video call atau lebih banyak slot untuk download saat streaming).  \n\nDengan cara ini, TDD mengatur lalu lintas pengiriman dan penerimaan data secara dinamis, memaksimalkan efisiensi penggunaan spektrum pada WiMAX.",
+    "status_generasi": "ok"
+  },
+  {
+    "kode_soal": "NIRKABEL-004",
+    "urutan": 16,
+    "matkul": "Jaringan Nirkabel",
+    "pertanyaan": "Jelaskan fungsi dari tiga elemen utama penyusun antena directional Yagi-Uda!",
+    "jawaban": "**Tiga elemen utama antena Yagi‑Uda dan fungsinya**\n\n1. **Elemen dipole (elemen pemancar)**  \n   - Berfungsi sebagai sumber radiasi utama; menghasilkan gelombang elektromagnetik yang dipancarkan ke ruang.\n\n2. **Elemen reflektor**  \n   - Diletakkan di belakang dipole. Memantulkan kembali gelombang yang datang dari arah belakang sehingga mengurangi radiasi ke belakang dan menambah penguatan (gain) antena.\n\n3. **Elemen direktor (atau direktor‑direktor)**  \n   - Ditempatkan di depan dipole. Menyebabkan interferensi konstruktif pada arah depan, sehingga gelombang dipusatkan dan pola radiasi menjadi lebih terarah.  \n\nKombinasi ketiga elemen ini menghasilkan pola radiasi yang terfokus (directional) dengan gain yang lebih tinggi dibandingkan antena dipole tunggal.",
+    "status_generasi": "ok"
+  },
+  {
+    "kode_soal": "NIRKABEL-005",
+    "urutan": 17,
+    "matkul": "Jaringan Nirkabel",
+    "pertanyaan": "Apa perbedaan utama antara teknologi LoRa dan LoRaWAN?",
+    "jawaban": "**Perbedaan utama LoRa vs. LoRaWAN**\n\n| Aspek | LoRa | LoRaWAN |\n|-------|------|----------|\n| **Tingkat** | Physical layer (PHY) – modulasi radio untuk mengubah bit menjadi sinyal RF. | MAC / protokol jaringan – mengatur akses, format pesan, keamanan, routing ke server, serta arsitektur “star‑of‑stars” dengan gateway. |\n| **Fungsi** | Menyediakan cara transmisi data jarak jauh dengan kecepatan rendah. | Menyediakan mekanisme pengelolaan perangkat, jadwal uplink/downlink, otentikasi, enkripsi, dan pengiriman paket ke Network Server melalui IP. |\n| **Lingkup** | Hanya urusan radio (frekuensi, bandwidth, spreading factor, dll.). | Menangani seluruh stack di atas PHY, termasuk kelas perangkat (A, B, C), Adaptive Data Rate (ADR), dan kebijakan jaringan. |\n\nSingkatnya, **LoRa** adalah teknologi modulasi fisik, sedangkan **LoRaWAN** adalah protokol jaringan yang memanfaatkan LoRa untuk membentuk sistem LPWAN lengkap.",
+    "status_generasi": "ok"
+  },
+  {
+    "kode_soal": "NIRKABEL-006",
+    "urutan": 18,
+    "matkul": "Jaringan Nirkabel",
+    "pertanyaan": "Bagaimana mekanisme serangan gabungan antara Deauthentication dan Evil Twin bekerja untuk menjebak korban di jaringan Wi-Fi publik?",
+    "jawaban": "**Mekanisme serangan gabungan Deauthentication + Evil Twin**\n\n1. **Kloning AP (Evil Twin)**  \n   Penyerang menyiapkan sebuah access point palsu yang meniru SSID, tipe enkripsi, dan parameter jaringan AP resmi (misalnya “KafeKita_Free”). Karena AP palsu biasanya diposisikan lebih dekat dengan korban, sinyalnya lebih kuat.\n\n2. **Serangan Deauthentication**  \n   Penyerang mengirimkan frame *deauth* (berbasis 802.11) secara broadcast atau ditujukan ke klien‑AP asli. Frame ini tidak memerlukan otentikasi, sehingga klien yang sedang terhubung tiba‑tiba diputuskan dari jaringan legit.\n\n3. **Pengalihan ke Evil Twin**  \n   Setelah klien kehilangan koneksi, perangkat Wi‑Fi otomatis mencari jaringan dengan SSID yang sama. Karena AP palsu menyiarkan sinyal yang lebih kuat, klien secara otomatis terhubung ke AP tersebut.\n\n4. **Eksploitasi setelah terhubung**  \n   - **Packet sniffing / MITM**: semua lalu lintas korban melewati perangkat penyerang, memungkinkan penyadapan atau modifikasi data.  \n   - **Phishing login** atau pencurian sesi: penyerang dapat menampilkan halaman login palsu atau mencuri token akses.\n\nDengan menggabungkan *deauthentication* (menyebabkan putusnya koneksi) dan *evil twin* (menyediakan AP palsu yang tampak sah), penyerang memaksa korban “jatuh” ke jaringan yang sepenuhnya berada di bawah kontrolnya.",
+    "status_generasi": "ok"
+  },
+  {
+    "kode_soal": "NIRKABEL-007",
+    "urutan": 19,
+    "matkul": "Jaringan Nirkabel",
+    "pertanyaan": "Mengapa pemilihan channel pada pita frekuensi 2.4 GHz sering disarankan menggunakan channel 1, 6, atau 11?",
+    "jawaban": "Pemilihan **channel 1, 6, atau 11** pada pita **2,4 GHz** disarankan karena ketiganya **tidak tumpang tindih** satu sama lain. Pada lebar pita 2,4 GHz tiap kanal memiliki lebar 20 MHz, sehingga kanal‑kanal yang berdekatan (misalnya 1‑2‑3 atau 4‑5‑6) saling berbagi sebagian spektrum dan menyebabkan interferensi. Kanal 1, 6, dan 11 terletak cukup jauh sehingga spektrum mereka **bebas tumpang tindih**, meminimalkan gangguan dari jaringan Wi‑Fi tetangga dan meningkatkan stabilitas serta kinerja jaringan.",
+    "status_generasi": "ok"
+  },
+  {
+    "kode_soal": "NIRKABEL-008",
+    "urutan": 20,
+    "matkul": "Jaringan Nirkabel",
+    "pertanyaan": "Apa yang dimaksud dengan sifat Reciprocity pada sebuah antena?",
+    "jawaban": "**Reciprocity** pada antena adalah sifat di mana antena yang sama dapat berfungsi baik sebagai pemancar maupun sebagai penerima dengan karakteristik listrik yang identik. Dengan kata lain, parameter‑parameter seperti pola radiasi, impedansi, dan gain tidak berubah ketika peran antena beralih dari memancarkan gelombang elektromagnetik ke menerima gelombang tersebut. Sifat ini memungkinkan satu antena digunakan secara bergantian untuk transmisi dan penerimaan.",
+    "status_generasi": "ok"
+  },
+  {
+    "kode_soal": "NIRKABEL-009",
+    "urutan": 21,
+    "matkul": "Jaringan Nirkabel",
+    "pertanyaan": "Apa perbedaan mendasar dalam struktur komunikasi antara jaringan Wi-Fi mode Ad-Hoc dan mode Infrastruktur?",
+    "jawaban": "**Perbedaan Mendasar Struktur Komunikasi**\n\n| Aspek | Wi‑Fi **Ad‑Hoc** (IBSS) | Wi‑Fi **Infrastruktur** (BSS) |\n|-------|------------------------|------------------------------|\n| **Topologi** | Mirip **bus**; semua STA terhubung langsung satu sama lain. | Mirip **star**; semua STA berkomunikasi **melalui Access Point (AP)**. |\n| **Node pusat** | Tidak ada; tiap STA berperan sebagai **peer sekaligus repeater**. | Ada satu atau lebih **AP** yang menjadi titik kontrol pusat. |\n| **Alur data** | Data dikirim langsung antar STA yang berada dalam jangkauan. | Semua data harus melewati AP terlebih dahulu (AP → LAN/wireless). |\n| **Kebutuhan infrastruktur** | Tidak memerlukan kabel atau AP; jaringan dibentuk secara spontan. | Memerlukan AP yang terhubung ke jaringan kabel (wired LAN). |\n| **Manajemen & keamanan** | Tidak ada manajemen terpusat; keamanan biasanya lemah. | Manajemen terpusat di AP, konfigurasi keamanan lebih mudah. |\n\nSingkatnya, **Ad‑Hoc** mengandalkan komunikasi peer‑to‑peer tanpa pusat, sedangkan **Infrastruktur** mengandalkan satu atau lebih AP sebagai pusat penghubung semua perangkat.",
+    "status_generasi": "ok"
+  },
+  {
+    "kode_soal": "NIRKABEL-010",
+    "urutan": 22,
+    "matkul": "Jaringan Nirkabel",
+    "pertanyaan": "Bagaimana cara Bluetooth versi 3.0 + HS (High Speed) mencapai kecepatan transfer data hingga 24 Mbps?",
+    "jawaban": "Bluetooth 3.0 + HS (High Speed) mencapai kecepatan hingga **24 Mbps** dengan cara **menggunakan teknologi AMP (Alternative MAC/PHY)**.  \n\n- **AMP** memungkinkan perangkat Bluetooth “menyambungkan” sebuah link **802.11 (Wi‑Fi)** untuk mentransfer data, sementara fungsi Bluetooth standar hanya dipakai untuk **pairing** dan **pembentukan jalur akses**.  \n- Karena data sebenarnya dikirim melalui kanal 802.11 yang memiliki bandwidth jauh lebih tinggi, kecepatan transfer dapat naik dari beberapa megabit pada Bluetooth tradisional menjadi **24 Mbps**.  \n\nJadi, peningkatan kecepatan pada Bluetooth 3.0 + HS berasal dari **off‑loading data ke koneksi Wi‑Fi (802.11) melalui AMP**, bukan dari peningkatan fisik pada radio Bluetooth itu sendiri.",
+    "status_generasi": "ok"
+  },
+  {
+    "kode_soal": "NIRKABEL-011",
+    "urutan": 23,
+    "matkul": "Jaringan Nirkabel",
+    "pertanyaan": "Apa yang terjadi pada kekuatan sinyal nirkabel ketika mengalami fenomena Absorption dan Multipath?",
+    "jawaban": "**Absorption (Penyerapan)**  \n- Energi gelombang diserap oleh material (misalnya dinding, benda padat) sehingga **amplitudo/power sinyal berkurang**.  \n- Penurunan daya menyebabkan RSSI (kekuatan sinyal yang diterima) menurun, bahkan dapat mengakibatkan sinyal terhenti sepenuhnya.  \n- Proses penyerapan menghasilkan panas, tetapi **tidak mengubah panjang gelombang atau frekuensi** sinyal.\n\n**Multipath**  \n- Pada konteks yang diberikan tidak ada penjelasan tentang efek multipath terhadap kekuatan sinyal.  \n\n*Jadi, berdasarkan materi yang tersedia, hanya fenomena absorption yang dijelaskan memengaruhi penurunan kekuatan sinyal.*",
+    "status_generasi": "ok"
+  },
+  {
+    "kode_soal": "NIRKABEL-012",
+    "urutan": 24,
+    "matkul": "Jaringan Nirkabel",
+    "pertanyaan": "Bagaimana perbedaan kondisi dan fungsi lapisan ionosfer pada siang hari dan malam hari dalam propagasi Sky Wave?",
+    "jawaban": "**Perbedaan kondisi dan fungsi lapisan ionosfer pada siang‑hari vs malam‑hari dalam propagasi Sky Wave**\n\n| Waktu | Kondisi lapisan ionosfer | Fungsi terhadap gelombang Sky Wave (HF) |\n|-------|--------------------------|----------------------------------------|\n| **Siang hari** | • **Lapis D** muncul (hanya siang) dan menyerap sebagian gelombang HF, sehingga tidak banyak memantulkan kembali gelombang ke bumi.<br>• **Lapis E** kuat, memberikan refleksi untuk jarak menengah (≤ 2400 km).<br>• **Lapis F1** dan **F2** terpisah; **F2** berada di ketinggian ≈ 380 km dan menjadi lapisan utama yang membelokkan gelombang untuk komunikasi jarak jauh (> 2400 km). | – D berperan sebagai peredam, sedikit membantu pembelokan.<br>– E memfasilitasi komunikasi menengah.<br>– F2 (dan sebagian F1) menghasilkan pembelokan kuat sehingga gelombang dapat “memantul” kembali ke bumi pada jarak sangat jauh. |\n| **Malam hari** | • **Lapis D** dan **E** hampir menghilang (intensitas menurun).<br>• **F1** dan **F2** menyatu menjadi satu lapisan **F** yang berada lebih rendah, sekitar 260 km. | – Karena tidak ada D dan E, tidak ada peredaman atau refleksi menengah.<br>– Lapisan **F** (hasil gabungan F1+F2) tetap terionisasi dan menjadi satu‑satunya lapisan yang membelokkan gelombang, sehingga Sky Wave pada malam hari terutama mengandalkan **F** untuk komunikasi jarak jauh. |\n\n**Inti:**  \n- Siang hari terdapat empat lapisan (D, E, F1, F2) dengan fungsi beragam: D menyerap, E memantulkan jarak menengah, F2 membelokkan jarak jauh.  \n- Malam hari hanya lapisan F (gabungan F1+F2) yang aktif; D dan E menghilang, sehingga pembelokan Sky Wave bergantung pada F untuk jarak jauh.  \n\nJika diperlukan detail lebih lanjut, konteks yang ada tidak menyebutkan perubahan intensitas ionisasi secara kuantitatif, namun menjelaskan secara umum peran masing‑masing lapisan.",
+    "status_generasi": "ok"
+  },
+  {
+    "kode_soal": "NIRKABEL-013",
+    "urutan": 25,
+    "matkul": "Jaringan Nirkabel",
+    "pertanyaan": "Mengapa penggunaan pita frekuensi 3,5 GHz untuk layanan Fixed WiMAX dapat menimbulkan isu di Indonesia?",
+    "jawaban": "Penggunaan pita 3,5 GHz untuk Fixed WiMAX di Indonesia menimbulkan isu karena pita tersebut sudah dipakai secara **bersamaan** oleh layanan satelit (mis‑sat Telkom dan PSN) untuk penyiaran IDR dan TV. Bila jaringan WiMAX (wireless terrestrial/BWA) juga beroperasi pada frekuensi yang sama, dapat terjadi **interferensi** yang mengganggu sinyal satelit, terutama pada sisi penerima satelit. Karena konflik alokasi spektrum ini, penggunaan 3,5 GHz untuk Fixed WiMAX memerlukan koordinasi yang ketat atau pemilihan pita lain agar tidak mengganggu layanan satelit yang sudah ada.",
+    "status_generasi": "ok"
+  },
+  {
+    "kode_soal": "NIRKABEL-014",
+    "urutan": 26,
+    "matkul": "Jaringan Nirkabel",
+    "pertanyaan": "Sebutkan dua segmen utama dalam arsitektur jaringan VSAT beserta komponen-komponen penyusunnya!",
+    "jawaban": "Berdasarkan konteks yang diberikan, tidak terdapat penjelasan mengenai dua segmen utama dalam arsitektur jaringan VSAT serta komponen‑komponen penyusunnya. Oleh karena itu, saya tidak dapat menyajikan jawaban yang lengkap untuk pertanyaan tersebut. Jika ada materi tambahan yang memuat detail tentang arsitektur VSAT, silakan lampirkan sehingga saya dapat membantu menjawab secara tepat.",
+    "status_generasi": "ok"
+  },
+  {
+    "kode_soal": "NIRKABEL-015",
+    "urutan": 27,
+    "matkul": "Jaringan Nirkabel",
+    "pertanyaan": "Apa itu IoT dan teknologi jaringan nirkabel",
+    "jawaban": "**Internet of Things (IoT)**  \nIoT adalah jaringan perangkat fisik (sensor, aktuator, perangkat pintar, kendaraan, dll.) yang terhubung ke internet sehingga dapat saling berkomunikasi, mengumpulkan, dan bertukar data. Perangkat‑perangkat ini biasanya mengirimkan data berukuran kecil, beroperasi pada lokasi yang sulit dijangkau, dan seringkali menggunakan sumber daya daya yang terbatas (baterai).\n\n**Teknologi jaringan nirkabel yang mendukung IoT**  \n- **LPWAN (Low‑Power Wide‑Area Network)** – cocok untuk perangkat IoT yang membutuhkan jangkauan luas, konsumsi daya rendah, dan payload kecil (contoh: LoRaWAN, NB‑IoT).  \n- **Zigbee & Z‑Wave** – protokol mesh berdaya rendah untuk otomasi rumah dan sensor.  \n- **Bluetooth** – konektivitas jarak pendek, umum pada perangkat wearable dan sensor pribadi.  \n- **NFC** – komunikasi sangat dekat (centimeter), biasanya untuk pairing atau transfer data singkat.  \n- **ANT+** – digunakan pada pemantauan data sensor (misalnya perangkat kebugaran).  \n\nDengan memahami masing‑masing teknologi ini, solusi jaringan IoT dapat dipilih sesuai kebutuhan jangkauan, konsumsi daya, dan ukuran data yang dikirim.",
+    "status_generasi": "ok"
+  },
+  {
+    "kode_soal": "NIRKABEL-016",
+    "urutan": 28,
+    "matkul": "Jaringan Nirkabel",
+    "pertanyaan": "Mengapa dalam sistem transmisi satelit frekuensi Uplink dan Downlink harus dibuat berbeda?",
+    "jawaban": "Frekuensi **uplink** (dari bumi ke satelit) dan **downlink** (dari satelit ke bumi) dibuat berbeda karena satelit tidak dapat sekaligus **menerima** dan **memancarkan** pada satu frekuensi tanpa menimbulkan interferensi.  \nJika satelit menggunakan frekuensi yang sama untuk kedua arah, sinyal yang dipancarkan kembali akan mengganggu sinyal yang sedang diterima, sehingga kualitas komunikasi menurun atau bahkan terputus. Dengan memisahkan frekuensi uplink dan downlink, satelit dapat menerima sinyal dari stasiun bumi pada satu pita frekuensi dan sekaligus memancarkan kembali sinyal pada pita lain yang tidak saling tumpang‑tindih, sehingga operasi terus‑menerus menjadi bebas interferensi.",
+    "status_generasi": "ok"
+  },
+  {
+    "kode_soal": "NIRKABEL-017",
+    "urutan": 29,
+    "matkul": "Jaringan Nirkabel",
+    "pertanyaan": "Berapa panjang total dan panjang masing-masing lengan kawat yang dibutuhkan untuk merakit antena Dipole 1/2 lambda pada frekuensi kerja 2,4 GHz?",
+    "jawaban": "**Panjang total antena dipole ½ λ (2,4 GHz)**  \n- Panjang gelombang λ = c / f ≈ 0,125 m = **12,5 cm**.  \n- Dipole ½ λ → **panjang total ≈ 12,5 cm**.\n\n**Panjang masing‑masing lengan**  \n- Setiap lengan ≈ λ/4 × 0,95 ≈ 0,125 m / 4 × 0,95 ≈ **3 cm**.  \n\nJadi, untuk merakit antena dipole ½ λ pada 2,4 GHz diperlukan kawat total sekitar **12,5 cm**, dengan masing‑masing lengan dipotong sekitar **3 cm** (dua lengan).",
+    "status_generasi": "ok"
+  },
+  {
+    "kode_soal": "NIRKABEL-018",
+    "urutan": 30,
+    "matkul": "Jaringan Nirkabel",
+    "pertanyaan": "Apa faktor utama yang menyebabkan pamor teknologi jaringan WiMAX di Indonesia meredup setelah sempat berkembang pada tahun 2011–2012?",
+    "jawaban": "Faktor utama yang membuat pamor WiMAX di Indonesia meredup adalah:\n\n1. **Kebijakan lisensi Fixed WiMAX yang tidak konsisten** – regulasi yang masih labil membuat operator kesulitan memperoleh atau mempertahankan hak penggunaan spektrum.  \n2. **Munculnya teknologi LTE** – LTE menawarkan kecepatan dan kapasitas yang lebih tinggi, sehingga menarik jauh lebih banyak pelanggan (sekitar 245 juta), menggeser minat pengguna dari WiMAX.  \n\nKedua faktor tersebut secara bersamaan menurunkan daya tarik dan pertumbuhan jaringan WiMAX setelah puncaknya pada 2011‑2012.",
+    "status_generasi": "ok"
+  },
+  {
+    "kode_soal": "MANJAR-001",
+    "urutan": 31,
+    "matkul": "Manajemen Jaringan",
+    "pertanyaan": "Apa perbedaan utama arsitektur jaringan Peer-to-Peer dan Client-Server?",
+    "jawaban": "**Perbedaan utama antara arsitektur Peer‑to‑Peer (P2P) dan Client‑Server**\n\n| Aspek | Peer‑to‑Peer | Client‑Server |\n|-------|--------------|---------------|\n| **Otoritas** | Semua komputer setara, tidak ada titik kontrol pusat. | Terdapat satu atau beberapa server pusat yang mengelola layanan. |\n| **Peran perangkat** | Setiap node dapat berfungsi sekaligus sebagai klien dan server. | Workstation hanya berperan sebagai klien; server menyediakan layanan. |\n| **Skalabilitas** | Cocok untuk jaringan kecil; penambahan node tidak selalu meningkatkan performa secara terstruktur. | Lebih mudah di‑scale untuk jaringan besar karena beban dikelola oleh server. |\n| **Keamanan & Manajemen** | Sulit mengelola keamanan, backup, dan kontrol akses secara terpusat. | Keamanan, backup, dan administrasi dapat dikelola secara terpusat, sehingga lebih terorganisir. |\n| **Kebutuhan sumber daya** | Mengandalkan sumber daya masing‑masing node; tidak memerlukan perangkat khusus. | Memerlukan server khusus (hardware/software) untuk menyediakan layanan. |\n\nSingkatnya, **P2P** menekankan kesetaraan dan kesederhanaan untuk jaringan kecil, sedangkan **Client‑Server** menekankan kontrol terpusat, keamanan, dan kemampuan mengelola jaringan besar.",
+    "status_generasi": "ok"
+  },
+  {
+    "kode_soal": "MANJAR-002",
+    "urutan": 32,
+    "matkul": "Manajemen Jaringan",
+    "pertanyaan": "Apa perbedaan fungsi antara MDF (Main Distribution Frame) dan IDF (Intermediate Distribution Frame)?",
+    "jawaban": "**Perbedaan fungsi MDF dan IDF**\n\n| Aspek | MDF (Main Distribution Frame) | IDF (Intermediate Distribution Frame) |\n|-------|------------------------------|----------------------------------------|\n| **Peran utama** | Titik referensi pusat untuk semua saluran telepon dan titik terminasi WAN. | Menyambungkan jaringan ke MDF dan mendistribusikan koneksi ke area‑area yang lebih kecil (mis. lantai atau ruangan). |\n| **Lokasi** | Biasanya berada di ruang utama/central building. | Ditempatkan di lokasi‑lokasi menengah (mis. tiap lantai) untuk memperluas distribusi. |\n| **Fungsi tambahan** | Menjadi hub utama yang mengkonsolidasikan semua kabel masuk. | Menyediakan fleksibilitas distribusi, mengurangi panjang kabel dari MDF ke pengguna akhir. |\n\nSingkatnya, **MDF** adalah pusat penghubung dan terminasi jaringan utama, sedangkan **IDF** berfungsi sebagai perpanjangan yang terhubung ke MDF untuk mendistribusikan jaringan secara lebih fleksibel ke bagian‑bagian gedung.",
+    "status_generasi": "ok"
+  },
+  {
+    "kode_soal": "MANJAR-003",
+    "urutan": 33,
+    "matkul": "Manajemen Jaringan",
+    "pertanyaan": "Apa perbedaan antara Bit Rate dan Baud Rate dalam transmisi data?",
+    "jawaban": "**Bit Rate vs. Baud Rate**\n\n| Aspek | Bit Rate | Baud Rate |\n|-------|----------|-----------|\n| Definisi | Jumlah bit (0/1) yang ditransmisikan per detik. Diukur dalam **bps** (bit per second). | Jumlah perubahan keadaan (simbol) pada media per detik. Diukur dalam **baud**. |\n| Hubungan | 1 bps = 1 bit/s. | 1 baud = 1 simbol/s; satu simbol dapat mewakili **lebih dari satu bit** tergantung pada skema modulasi (misalnya 2 bit per simbol pada QPSK). |\n| Penggunaan umum | Lebih sering dipakai karena secara langsung menggambarkan volume data yang dikirim/diterima. | Digunakan untuk menggambarkan kecepatan sinyal pada lapisan fisik. |\n\nJadi, **bit rate** mengukur kecepatan data, sedangkan **baud rate** mengukur kecepatan sinyal; satu baud dapat membawa satu atau beberapa bit tergantung pada teknik modulasi yang dipakai.",
+    "status_generasi": "ok"
+  },
+  {
+    "kode_soal": "MANJAR-004",
+    "urutan": 34,
+    "matkul": "Manajemen Jaringan",
+    "pertanyaan": "Apa perbedaan cara kerja Switch dan Router dalam membagi domain jaringan?",
+    "jawaban": "**Perbedaan cara kerja dalam membagi domain jaringan**\n\n| Aspek | Switch | Router |\n|-------|--------|--------|\n| **Lapisan OSI** | Layer 2 (Data Link) – menggunakan alamat **MAC** | Layer 3 (Network) – menggunakan alamat **IP** |\n| **Collision Domain** | Setiap port switch menjadi **collision domain** tersendiri, sehingga tabrakan hanya terjadi di dalam satu port. | Juga memisahkan collision domain pada tiap antarmuka, karena tiap interface beroperasi secara independen. |\n| **Broadcast Domain** | Secara default **tidak memecah broadcast domain**; semua port berada dalam satu domain siaran kecuali **VLAN** diterapkan. VLAN pada switch dapat memecah broadcast domain menjadi beberapa segmen virtual. | **Selalu memecah broadcast domain**; tiap interface router (atau sub‑interface) merupakan broadcast domain yang terpisah. Karena routing dilakukan pada Layer 3, paket broadcast tidak diteruskan ke jaringan lain. |\n| **Kegunaan utama** | Menghubungkan perangkat dalam satu LAN, membuat tabel MAC‑address untuk forwarding. | Menghubungkan jaringan yang berbeda (LAN‑to‑LAN, LAN‑to‑WAN, Internet) dan melakukan **routing** antar broadcast domain. |\n\n**Intinya:** Switch memisahkan collision domain per port dan hanya memecah broadcast domain bila VLAN dikonfigurasi, sedangkan router memisahkan keduanya secara otomatis karena setiap antarmukanya merupakan broadcast domain terpisah.",
+    "status_generasi": "ok"
+  },
+  {
+    "kode_soal": "MANJAR-005",
+    "urutan": 35,
+    "matkul": "Manajemen Jaringan",
+    "pertanyaan": "Sebutkan empat lapisan pada Model DoD beserta padanannya pada Model OSI!",
+    "jawaban": "**Model DoD (4 lapisan) dan padanannya pada Model OSI (7 lapisan)**  \n\n| Lapisan Model DoD | Padanan pada Model OSI |\n|-------------------|------------------------|\n| **Proses / Aplikasi** | **Lapisan Aplikasi, Presentasi, dan Sesi** (lapisan 7‑5) |\n| **Host‑ke‑Host** | **Lapisan Transport** (lapisan 4) |\n| **Internet** | **Lapisan Jaringan** (lapisan 3) |\n| **Akses Jaringan** | **Lapisan Data Link dan Fisik** (lapisan 2‑1) |\n\nJadi, setiap lapisan DoD mencakup satu atau lebih lapisan pada model OSI sesuai dengan fungsinya.",
+    "status_generasi": "ok"
+  },
+  {
+    "kode_soal": "MANJAR-006",
+    "urutan": 36,
+    "matkul": "Manajemen Jaringan",
+    "pertanyaan": "Apa perbedaan fungsi blok alamat IPv4 Privat dengan APIPA?",
+    "jawaban": "**Perbedaan fungsi blok alamat IPv4 Privat dengan APIPA**\n\n| Aspek | Alamat IPv4 Privat | APIPA |\n|-------|-------------------|-------|\n| **Rentang** | 10.0.0.0‑10.255.255.255 (Kelas A) <br>172.16.0.0‑172.31.255.255 (Kelas B) <br>192.168.0.0‑192.168.255.255 (Kelas C) | 169.254.0.1‑169.254.255.254 |\n| **Cara memperoleh** | Ditetapkan secara manual oleh administrator atau melalui DHCP (dengan pool privat). | Dihasilkan otomatis oleh host ketika tidak ada server DHCP yang merespon. |\n| **Tujuan penggunaan** | Digunakan untuk jaringan internal organisasi; dapat di‑routing antar subnet dan di‑akses dari luar melalui NAT atau VPN. | Hanya untuk komunikasi **link‑local** (antar‑host pada jaringan yang sama). Tidak dapat dirutekan ke jaringan lain. |\n| **Keterbatasan** | Memerlukan konfigurasi (manual atau DHCP) dan biasanya dipasangkan dengan NAT untuk akses internet. | Tidak dapat mengakses internet atau jaringan lain; hanya berguna sebagai fallback sementara. |\n\nSingkatnya, **alamat privat** dipakai untuk seluruh jaringan internal dan dapat berkomunikasi lintas subnet (dengan dukungan routing/NAT), sedangkan **APIPA** adalah alamat otomatis yang hanya memungkinkan host berkomunikasi dengan perangkat lain di **link‑local** ketika layanan DHCP tidak tersedia.",
+    "status_generasi": "ok"
+  },
+  {
+    "kode_soal": "MANJAR-007",
+    "urutan": 37,
+    "matkul": "Manajemen Jaringan",
+    "pertanyaan": "Apa tujuan utama dilakukannya subnetting pada jaringan IP?",
+    "jawaban": "**Tujuan utama subnetting pada jaringan IP**  \n\nSubnetting dilakukan untuk **memecah jaringan besar menjadi beberapa subnet yang lebih kecil**, sehingga:\n\n1. **Penggunaan alamat IP menjadi lebih efisien** – alamat yang terbatas dapat dialokasikan tepat sesuai kebutuhan tiap subnet, menghindari pemborosan ruang alamat.  \n2. **Kinerja dan keamanan jaringan meningkat** – dengan memisahkan host ke subnet terpisah, lalu lintas dapat dibatasi secara logis dan beban pada satu jaringan tidak menurunkan performa seluruh sistem.  \n\nSingkatnya, subnetting bertujuan menyederhanakan alokasi IP serta meningkatkan efisiensi, kinerja, dan keamanan jaringan.",
+    "status_generasi": "ok"
+  },
+  {
+    "kode_soal": "MANJAR-008",
+    "urutan": 38,
+    "matkul": "Manajemen Jaringan",
+    "pertanyaan": "Sebutkan empat kategori faktor autentikasi yang sering dibahas dalam Multi-Factor Authentication (MFA)!",
+    "jawaban": "Empat kategori faktor autentikasi yang umum dibahas dalam **Multi‑Factor Authentication (MFA)** adalah:\n\n1. **Something you know** – misalnya password, PIN, atau jawaban pertanyaan keamanan.  \n2. **Something you have** – perangkat fisik seperti smartcard, token USB/Bluetooth, atau perangkat lain yang dimiliki pengguna.  \n3. **Something you are** – karakteristik biometrik seperti sidik jari, pemindaian retina, atau pengenalan suara.  \n4. **Something you are/where you are** – lokasi pengguna yang ditentukan lewat GPS atau informasi jaringan (kadang disebut “location factor”).",
+    "status_generasi": "ok"
+  },
+  {
+    "kode_soal": "MANJAR-009",
+    "urutan": 39,
+    "matkul": "Manajemen Jaringan",
+    "pertanyaan": "Apa perbedaan dasar protokol perutean Distance Vector dan Link State?",
+    "jawaban": "**Perbedaan Dasar antara Protokol Distance Vector dan Link State**\n\n| Aspek | Distance Vector | Link State |\n|-------|-----------------|------------|\n| **Cara Memilih Rute** | Menggunakan metrik sederhana, biasanya **jumlah hop** (contoh: RIP). | Menggunakan **metrik berbasis bandwidth, delay, dll.** (contoh: OSPF) dan menghitung jalur terpendek dengan algoritma Dijkstra. |\n| **Informasi yang Dipertukarkan** | Mengirim **seluruh tabel routing** ke router tetangga secara periodik; router mempercayai (rumor) informasi tanpa verifikasi. | Setiap router mengirim **LSA (Link‑State Advertisement)** yang berisi **status link‑nya**; semua router membangun **tabel topologi lengkap** jaringan. |\n| **Pengetahuan Topologi** | Hanya mengetahui jarak (hop count) ke tujuan melalui tetangga; tidak memiliki gambaran lengkap jaringan. | Memiliki **peta lengkap** jaringan (topologi) sehingga dapat menghitung jalur optimal. |\n| **Kecepatan Konvergensi** | Cenderung lebih lambat karena bergantung pada pembaruan periodik dan “count‑to‑infinity”. | Lebih cepat karena setiap perubahan link langsung disebarkan melalui LSA dan perhitungan ulang topologi. |\n| **Skalabilitas** | Cocok untuk jaringan kecil‑sedang; metrik sederhana dapat menjadi tidak efisien pada jaringan besar. | Lebih skalabel untuk jaringan besar karena tiap router hanya mengirimkan informasi tentang link‑nya, bukan seluruh tabel routing. |\n\nRingkasnya, **Distance Vector** mengandalkan jarak hop dan pertukaran tabel routing secara keseluruhan, sementara **Link State** membangun gambaran topologi lengkap dengan pertukaran informasi link‑by‑link, menghasilkan konvergensi yang lebih cepat dan skalabilitas yang lebih baik.",
+    "status_generasi": "ok"
+  },
+  {
+    "kode_soal": "MANJAR-010",
+    "urutan": 40,
+    "matkul": "Manajemen Jaringan",
+    "pertanyaan": "Apa fungsi fitur BPDU Guard dan Port Akses Suara pada switch?",
+    "jawaban": "**BPDU Guard**  \n- Mencegah switch yang tidak dikenal mengubah topologi STP dengan mematikan (shutdown) port ketika menerima BPDU pada port yang telah dikonfigurasi.  \n- Biasanya diaktifkan pada semua port akses untuk mempertahankan topologi STP yang diinginkan dan menghindari gangguan.\n\n**Port Akses Suara**  \n- Memungkinkan penambahan VLAN kedua khusus untuk lalu lintas suara pada sebuah port akses, sehingga telepon IP dan PC dapat terhubung ke satu port switch namun berada di VLAN terpisah.  \n- Dengan menambahkan VLAN suara, lalu lintas suara dapat diprioritaskan (biasanya bersama konfigurasi QoS) untuk menjamin kualitas panggilan.",
+    "status_generasi": "ok"
+  },
+  {
+    "kode_soal": "MANJAR-011",
+    "urutan": 41,
+    "matkul": "Manajemen Jaringan",
+    "pertanyaan": "Apa perbedaan enkripsi WPA dengan WPA2, serta fungsi Management Frame Protection (MFP)?",
+    "jawaban": "**Perbedaan enkripsi WPA vs WPA2**\n\n| Aspek | WPA | WPA2 |\n|------|-----|------|\n| Algoritma enkripsi utama | **TKIP** (Temporal Key Integrity Protocol) – dirancang sebagai perbaikan atas WEP tetapi masih memiliki keterbatasan keamanan. | **AES‑CCMP** (Advanced Encryption Standard dengan Counter Mode Cipher‑Block Chaining Message Authentication Code Protocol) – menyediakan enkripsi yang jauh lebih kuat dan aman. |\n| Tingkat keamanan | Lebih baik daripada WEP, namun masih rentan terhadap beberapa serangan (mis. TKIP‑downgrade). | Dianggap standar keamanan nirkabel yang kuat sampai digantikan oleh WPA3. |\n\n**Fungsi Management Frame Protection (MFP)**  \n\nInformasi tentang MFP tidak terdapat dalam konteks yang diberikan, sehingga penjelasan rinci tidak dapat disajikan. Secara umum, MFP (juga dikenal sebagai 802.11w) melindungi frame manajemen (seperti deauthentication, disassociation, dan beacon) dari manipulasi atau spoofing, namun detail spesifiknya tidak tersedia dalam materi yang ada.",
+    "status_generasi": "ok"
+  },
+  {
+    "kode_soal": "MANJAR-012",
+    "urutan": 42,
+    "matkul": "Manajemen Jaringan",
+    "pertanyaan": "Apa yang dimaksud dengan Manajemen Out-of-Band pada server?",
+    "jawaban": "**Manajemen Out‑of‑Band (OOB)** pada server adalah cara mengelola server melalui jalur yang terpisah dari jaringan data utama. Dengan OOB, administrator dapat mengakses, memantau, dan mengontrol server meskipun jaringan operasional tidak tersedia atau server tidak dapat di‑boot. Contoh implementasinya adalah teknologi **Integrated Lights‑Out (iLO)** yang terintegrasi dalam server HP.",
+    "status_generasi": "ok"
+  },
+  {
+    "kode_soal": "MANJAR-013",
+    "urutan": 43,
+    "matkul": "Manajemen Jaringan",
+    "pertanyaan": "Bagaimana teknik Protocol Tunneling dapat digunakan untuk melewati kebijakan firewall?",
+    "jawaban": "**Cara kerja Protocol Tunneling untuk melewati kebijakan firewall**\n\n1. **Enkapsulasi protokol** – Protokol yang diblokir (misalnya TCP / UDP tertentu) dibungkus di dalam protokol yang diizinkan oleh firewall (seperti DNS, ICMP, atau HTTPS).  \n2. **Paket tampak sah** – Firewall hanya memeriksa header luar (misalnya port 53 untuk DNS atau port 443 untuk HTTPS) sehingga menganggap paket tersebut aman dan meneruskannya.  \n3. **Dekapsulasi di tujuan** – Pada sisi penerima, paket luar di‑de‑enkapsulasi sehingga protokol asli kembali terbuka dan dapat diproses.\n\nDengan menyembunyikan (tunneling) trafik yang dibatasi ke dalam protokol yang tidak diblokir, firewall tidak dapat mendeteksi atau menolak komunikasi tersebut, sehingga kebijakan pembatasannya dapat dilanggar.",
+    "status_generasi": "ok"
+  },
+  {
+    "kode_soal": "MANJAR-014",
+    "urutan": 44,
+    "matkul": "Manajemen Jaringan",
+    "pertanyaan": "Apa perbedaan firewall Stateless dan Stateful, serta perbedaan Cold Site dan Hot Site?",
+    "jawaban": "**Firewall Stateless vs. Stateful**\n\n| Aspek | Stateless | Stateful |\n|-------|-----------|----------|\n| Cara kerja | Tidak menyimpan informasi tentang status atau aliran koneksi. Setiap paket diproses secara terpisah hanya berdasarkan aturan yang ada (IP, port, protokol). | Menyimpan tabel status koneksi. Paket‑paket yang termasuk dalam satu aliran (session) dipantau, sehingga firewall dapat memverifikasi bahwa paket tersebut merupakan bagian dari koneksi yang sah. |\n| Keamanan | Lebih rentan terhadap serangan yang memanfaatkan hubungan antar‑paket (mis. spoofing, serangan DoS). | Lebih tahan terhadap eksploitasi karena dapat menolak paket yang tidak sesuai dengan status koneksi yang telah tercatat. |\n| Kinerja | Umumnya lebih cepat karena tidak ada overhead pencatatan status. | Sedikit lebih lambat karena harus mengelola dan memeriksa tabel state, namun memberikan kontrol yang lebih ketat. |\n\n**Cold Site vs. Hot Site (Disaster Recovery)**  \n\nInformasi mengenai perbedaan *Cold Site* dan *Hot Site* tidak terdapat dalam konteks yang disediakan. Untuk penjelasan lengkap, silakan merujuk pada materi atau sumber lain yang membahas strategi pemulihan bencana.",
+    "status_generasi": "ok"
+  },
+  {
+    "kode_soal": "MANJAR-015",
+    "urutan": 45,
+    "matkul": "Manajemen Jaringan",
+    "pertanyaan": "Apa konsep dari Traffic Shaping (HTB/CBQ) dan Dynamic DNS (DDNS) dalam manajemen jaringan?",
+    "jawaban": "Error saat generasi jawaban: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m96bj8s2e4q9nmf8epwpptaa` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 197454, Requested 2985. Please try again in 3m9.648s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}",
+    "status_generasi": "error"
+  },
+  {
+    "kode_soal": "MANJAR-016",
+    "urutan": 46,
+    "matkul": "Manajemen Jaringan",
+    "pertanyaan": "Sebutkan tiga tujuan utama manajemen jaringan dan alasan server umumnya dapat dijalankan tanpa GUI!",
+    "jawaban": "Error saat generasi jawaban: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m96bj8s2e4q9nmf8epwpptaa` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 197447, Requested 3480. Please try again in 6m40.464s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}",
+    "status_generasi": "error"
+  },
+  {
+    "kode_soal": "MANJAR-017",
+    "urutan": 47,
+    "matkul": "Manajemen Jaringan",
+    "pertanyaan": "Apa perbedaan antara Iterative Query dan Recursive Query pada sistem DNS?",
+    "jawaban": "Error saat generasi jawaban: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m96bj8s2e4q9nmf8epwpptaa` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 197440, Requested 3579. Please try again in 7m20.208s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}",
+    "status_generasi": "error"
+  },
+  {
+    "kode_soal": "MANJAR-018",
+    "urutan": 48,
+    "matkul": "Manajemen Jaringan",
+    "pertanyaan": "Apa perbedaan mekanisme transfer berkas FTP dengan NFS, serta peran protokol SMB pada Samba?",
+    "jawaban": "Error saat generasi jawaban: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m96bj8s2e4q9nmf8epwpptaa` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 197432, Requested 3141. Please try again in 4m7.536s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}",
+    "status_generasi": "error"
+  },
+  {
+    "kode_soal": "MANJAR-019",
+    "urutan": 49,
+    "matkul": "Manajemen Jaringan",
+    "pertanyaan": "Jelaskan tiga kategori kepemilikan hak akses berkas di Linux dan otoritas pengguna root!",
+    "jawaban": "Error saat generasi jawaban: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m96bj8s2e4q9nmf8epwpptaa` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 197425, Requested 3354. Please try again in 5m36.528s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}",
+    "status_generasi": "error"
+  },
+  {
+    "kode_soal": "MANJAR-020",
+    "urutan": 50,
+    "matkul": "Manajemen Jaringan",
+    "pertanyaan": "Bagaimana perbedaan cara Web Server memproses dokumen statis dibandingkan halaman dinamis?",
+    "jawaban": "Error saat generasi jawaban: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m96bj8s2e4q9nmf8epwpptaa` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 197418, Requested 3183. Please try again in 4m19.632s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}",
+    "status_generasi": "error"
+  },
+  {
+    "kode_soal": "MANJAR-021",
+    "urutan": 51,
+    "matkul": "Manajemen Jaringan",
+    "pertanyaan": "Mengapa komunikasi antar-VLAN membutuhkan Router, dan apa perbedaan kriptografi Symmetric dengan Asymmetric pada VPN?",
+    "jawaban": "Error saat generasi jawaban: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m96bj8s2e4q9nmf8epwpptaa` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 197410, Requested 3354. Please try again in 5m30.048s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}",
+    "status_generasi": "error"
+  },
+  {
+    "kode_soal": "MANJAR-022",
+    "urutan": 52,
+    "matkul": "Manajemen Jaringan",
+    "pertanyaan": "Apa kelemahan kabel koaksial pada topologi Linear Bus, dan bagaimana perbedaan metrik rute RIPv2, OSPF, dan EIGRP?",
+    "jawaban": "Error saat generasi jawaban: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m96bj8s2e4q9nmf8epwpptaa` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 197403, Requested 3195. Please try again in 4m18.336s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}",
+    "status_generasi": "error"
+  },
+  {
+    "kode_soal": "MANJAR-023",
+    "urutan": 53,
+    "matkul": "Manajemen Jaringan",
+    "pertanyaan": "Apa perbedaan fungsi A Record, MX Record, dan CNAME Record dalam integrasi layanan berbasis nama domain?",
+    "jawaban": "Error saat generasi jawaban: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m96bj8s2e4q9nmf8epwpptaa` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 197396, Requested 3374. Please try again in 5m32.64s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}",
+    "status_generasi": "error"
+  },
+  {
+    "kode_soal": "MIKROTIK-001",
+    "urutan": 54,
+    "matkul": "Praktikum Manajemen Jaringan (MikroTik)",
+    "pertanyaan": "Apa kredensial login default pada Mikrotik RouterOS setelah proses instalasi selesai, dan perintah apa yang digunakan pada terminal untuk memeriksa daftar alamat IP yang telah dikonfigurasi?",
+    "jawaban": "Error saat generasi jawaban: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m96bj8s2e4q9nmf8epwpptaa` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 197388, Requested 3770. Please try again in 8m20.256s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}",
+    "status_generasi": "error"
+  },
+  {
+    "kode_soal": "MIKROTIK-002",
+    "urutan": 55,
+    "matkul": "Praktikum Manajemen Jaringan (MikroTik)",
+    "pertanyaan": "Apa fungsi dari parameter Distance saat menambahkan rute statis (static route) di Mikrotik, dan bagaimana cara router menentukan prioritas rute berdasarkan nilai tersebut?",
+    "jawaban": "Error saat generasi jawaban: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m96bj8s2e4q9nmf8epwpptaa` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 197380, Requested 3727. Please try again in 7m58.224s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}",
+    "status_generasi": "error"
+  },
+  {
+    "kode_soal": "MIKROTIK-003",
+    "urutan": 56,
+    "matkul": "Praktikum Manajemen Jaringan (MikroTik)",
+    "pertanyaan": "Pada konfigurasi NAT di Mikrotik agar perangkat dalam jaringan lokal dapat mengakses internet menggunakan satu IP publik router, Chain dan Action apa yang harus dipilih?",
+    "jawaban": "Error saat generasi jawaban: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m96bj8s2e4q9nmf8epwpptaa` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 197373, Requested 3910. Please try again in 9m14.256s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}",
+    "status_generasi": "error"
+  },
+  {
+    "kode_soal": "MIKROTIK-004",
+    "urutan": 57,
+    "matkul": "Praktikum Manajemen Jaringan (MikroTik)",
+    "pertanyaan": "Mengapa protokol L2TP sering dipadukan dengan IPSec dalam pembuatan VPN, serta port UDP nomor berapa saja yang perlu diizinkan pada Filter Rules firewall untuk mendukung lalu lintas IPSec?",
+    "jawaban": "Error saat generasi jawaban: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m96bj8s2e4q9nmf8epwpptaa` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 197366, Requested 3478. Please try again in 6m4.608s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}",
+    "status_generasi": "error"
+  },
+  {
+    "kode_soal": "MIKROTIK-005",
+    "urutan": 58,
+    "matkul": "Praktikum Manajemen Jaringan (MikroTik)",
+    "pertanyaan": "Apa perbedaan fungsi antara alat Torch dan Traceroute dalam proses monitoring dan troubleshooting jaringan di Mikrotik?",
+    "jawaban": "Error saat generasi jawaban: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m96bj8s2e4q9nmf8epwpptaa` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 197358, Requested 3679. Please try again in 7m27.984s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}",
+    "status_generasi": "error"
+  },
+  {
+    "kode_soal": "MIKROTIK-006",
+    "urutan": 59,
+    "matkul": "Praktikum Manajemen Jaringan (MikroTik)",
+    "pertanyaan": "Apa perbedaan penggunaan antara Access Mode dan Trunk Mode saat mengonfigurasi port VLAN di Mikrotik?",
+    "jawaban": "Error saat generasi jawaban: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m96bj8s2e4q9nmf8epwpptaa` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 197351, Requested 3613. Please try again in 6m56.448s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}",
+    "status_generasi": "error"
+  },
+  {
+    "kode_soal": "MIKROTIK-007",
+    "urutan": 60,
+    "matkul": "Praktikum Manajemen Jaringan (MikroTik)",
+    "pertanyaan": "Mengapa aturan Mangle diperlukan sebelum mengonfigurasi prioritas lalu lintas menggunakan Queue Tree, dan Action apa yang dipilih pada Mangle untuk menandai koneksi tersebut?",
+    "jawaban": "Error saat generasi jawaban: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m96bj8s2e4q9nmf8epwpptaa` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 197344, Requested 3837. Please try again in 8m30.191999999s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}",
+    "status_generasi": "error"
+  },
+  {
+    "kode_soal": "MIKROTIK-008",
+    "urutan": 61,
+    "matkul": "Praktikum Manajemen Jaringan (MikroTik)",
+    "pertanyaan": "Mode interface wireless apa yang harus dipilih agar perangkat Mikrotik dapat berfungsi sebagai pemancar Wi-Fi (Access Point), dan apa fungsi utama dari fitur Hotspot saat pengguna pertama kali mengakses browser?",
+    "jawaban": "Error saat generasi jawaban: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m96bj8s2e4q9nmf8epwpptaa` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 197336, Requested 3760. Please try again in 7m53.472s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}",
+    "status_generasi": "error"
+  },
+  {
+    "kode_soal": "MIKROTIK-009",
+    "urutan": 62,
+    "matkul": "Praktikum Manajemen Jaringan (MikroTik)",
+    "pertanyaan": "Pada konfigurasi Port Forwarding di Mikrotik untuk mengarahkan lalu lintas eksternal (misalnya HTTP port 80) menuju server web internal di jaringan lokal, Chain dan Action apa yang diterapkan pada tab NAT?",
+    "jawaban": "Error saat generasi jawaban: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m96bj8s2e4q9nmf8epwpptaa` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 197329, Requested 3795. Please try again in 8m5.568s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}",
+    "status_generasi": "error"
+  },
+  {
+    "kode_soal": "PRAKJARKOM-001",
+    "urutan": 63,
+    "matkul": "Praktikum Jaringan Komputer",
+    "pertanyaan": "Apa yang dimaksud dengan Cisco Packet Tracer dan apa saja alat diagnostik yang tersedia untuk melakukan pengujian serta pemecahan masalah jaringan?",
+    "jawaban": "Error saat generasi jawaban: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m96bj8s2e4q9nmf8epwpptaa` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 197322, Requested 3467. Please try again in 5m40.847999999s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}",
+    "status_generasi": "error"
+  },
+  {
+    "kode_soal": "PRAKJARKOM-002",
+    "urutan": 64,
+    "matkul": "Praktikum Jaringan Komputer",
+    "pertanyaan": "Jelaskan karakteristik dan penggunaan tiga jenis media transmisi kabel yang umum digunakan dalam jaringan komputer!",
+    "jawaban": "Error saat generasi jawaban: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m96bj8s2e4q9nmf8epwpptaa` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 197314, Requested 3417. Please try again in 5m15.792s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}",
+    "status_generasi": "error"
+  },
+  {
+    "kode_soal": "PRAKJARKOM-003",
+    "urutan": 65,
+    "matkul": "Praktikum Jaringan Komputer",
+    "pertanyaan": "Apa saja empat fungsi utama router dalam jaringan komputer dan bagaimana perbedaan antara static routing dan dynamic routing?",
+    "jawaban": "Error saat generasi jawaban: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m96bj8s2e4q9nmf8epwpptaa` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 197307, Requested 3349. Please try again in 4m43.392s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}",
+    "status_generasi": "error"
+  },
+  {
+    "kode_soal": "PRAKJARKOM-004",
+    "urutan": 66,
+    "matkul": "Praktikum Jaringan Komputer",
+    "pertanyaan": "Pada lapisan berapa switch bekerja dalam model OSI dan apa perbedaan antara Port Mapping dengan Trunking pada switch?",
+    "jawaban": "Error saat generasi jawaban: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m96bj8s2e4q9nmf8epwpptaa` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 197300, Requested 3306. Please try again in 4m21.792s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}",
+    "status_generasi": "error"
+  },
+  {
+    "kode_soal": "PRAKJARKOM-005",
+    "urutan": 67,
+    "matkul": "Praktikum Jaringan Komputer",
+    "pertanyaan": "Jelaskan peran Access Point (AP), fungsi Service Set Identifier (SSID), dan tujuan penggunaan enkripsi WPA2 dalam jaringan nirkabel!",
+    "jawaban": "Error saat generasi jawaban: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m96bj8s2e4q9nmf8epwpptaa` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 197292, Requested 3239. Please try again in 3m49.392s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}",
+    "status_generasi": "error"
+  },
+  {
+    "kode_soal": "PRAKJARKOM-006",
+    "urutan": 68,
+    "matkul": "Praktikum Jaringan Komputer",
+    "pertanyaan": "Apa perbedaan fungsi utama antara DHCP Server, DNS Server, Web Server, dan FTP Server dalam jaringan komputer?",
+    "jawaban": "Error saat generasi jawaban: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m96bj8s2e4q9nmf8epwpptaa` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 197285, Requested 3471. Please try again in 5m26.592s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}",
+    "status_generasi": "error"
+  },
+  {
+    "kode_soal": "PRAKJARKOM-007",
+    "urutan": 69,
+    "matkul": "Praktikum Jaringan Komputer",
+    "pertanyaan": "Apa perbedaan mendasar antara Standard ACL dan Extended ACL berdasarkan parameter penyaringan, rentang nomor, dan penerapannya pada interface?",
+    "jawaban": "Error saat generasi jawaban: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m96bj8s2e4q9nmf8epwpptaa` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 197278, Requested 3420. Please try again in 5m1.536s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}",
+    "status_generasi": "error"
+  },
+  {
+    "kode_soal": "PRAKJARKOM-008",
+    "urutan": 70,
+    "matkul": "Praktikum Jaringan Komputer",
+    "pertanyaan": "Jelaskan pengertian Cloud Computing serta tiga jenis model layanan yang disediakannya!",
+    "jawaban": "Error saat generasi jawaban: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m96bj8s2e4q9nmf8epwpptaa` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 197270, Requested 3458. Please try again in 5m14.496s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}",
+    "status_generasi": "error"
+  },
+  {
+    "kode_soal": "PRAKJARKOM-009",
+    "urutan": 71,
+    "matkul": "Praktikum Jaringan Komputer",
+    "pertanyaan": "Apa perbedaan fungsi antara sensor dan aktuator dalam Internet of Things (IoT), serta protokol komunikasi apa saja yang umum digunakan dalam jaringan IoT?",
+    "jawaban": "Error saat generasi jawaban: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m96bj8s2e4q9nmf8epwpptaa` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 197263, Requested 3712. Please try again in 7m1.2s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}",
+    "status_generasi": "error"
+  }
+]
