@@ -96,7 +96,7 @@ ON CONFLICT (username) DO NOTHING;`;
 
     function cacheElements() {
         const ids = [
-            'toastContainer', 'navbar', 'navTabPenilaian', 'navTabRekap', 'dbStatusBadge',
+            'toastContainer', 'navbar', 'navTabsContainer', 'navTabPenilaian', 'navTabRekap', 'dbStatusBadge',
             'activeUserBadge', 'btnLogout', 'loginView', 'loginConnDot', 'loginConnText',
             'dbSetupAlert', 'dbSetupAlertMsg', 'btnShowSqlFromAlert', 'btnOpenSetupModal',
             'loginForm', 'loginUsername', 'loginPassword', 'loginErrorBox', 'btnLoginSubmit',
@@ -111,7 +111,7 @@ ON CONFLICT (username) DO NOTHING;`;
             'rekapP3Pct', 'rekapP3Count', 'rekapP3Detail',
             'rekapFinalRel', 'rekapFinalNon', 'rekapFinalBelum',
             'btnRefreshRekap', 'btnExportJson', 'btnPreviewJson', 'btnCopyJson',
-            'chkExportFilteredOnly', 'btnSeedData', 'fileUploadJson', 'btnShowSqlFromRekap',
+            'chkExportFilteredOnly', 'dataSyncPanel', 'btnSeedData', 'fileUploadJson', 'btnShowSqlFromRekap',
             'rekapFilterMatkul', 'rekapFilterRelevansi', 'rekapFilterGenerasi', 'rekapSearch', 'rekapTableBody',
             'editAnswerModal', 'editAnswerMeta', 'editAnswerQuestion', 'editAnswerStatus',
             'editAnswerText', 'editAnswerForm', 'btnCloseEditModal', 'btnCancelEditModal', 'btnSaveEditAnswer',
@@ -504,17 +504,31 @@ ON CONFLICT (username) DO NOTHING;`;
 
     // ==================== MASUK APLIKASI & MUAT DATA ====================
 
+    function isAdmin() {
+        return Boolean(state.user && state.user.role === 'admin');
+    }
+
     async function enterApp() {
         el.loginView.classList.add('hidden');
         el.navbar.classList.remove('hidden');
         el.activeUserBadge.textContent = `${state.user.nama} (${state.user.username})`;
 
-        // Default tab: admin ke Rekap & Ekspor JSON, penilai ke Lembar Penilaian
-        const defaultTab = state.user.role === 'admin' ? 'rekap' : 'penilaian';
+        const adminMode = isAdmin();
+        if (el.navTabRekap) el.navTabRekap.classList.toggle('hidden', !adminMode);
+        if (el.navTabsContainer) el.navTabsContainer.classList.toggle('hidden', !adminMode);
+        if (el.dataSyncPanel) el.dataSyncPanel.classList.toggle('hidden', !adminMode);
+        if (el.btnSeedFromPenilai) el.btnSeedFromPenilai.classList.toggle('hidden', !adminMode);
+
+        // Default tab: admin ke Rekap & Ekspor JSON, penilai hanya ke Lembar Penilaian
+        const defaultTab = adminMode ? 'rekap' : 'penilaian';
         await switchTab(defaultTab);
     }
 
     async function switchTab(tab) {
+        if (tab === 'rekap' && !isAdmin()) {
+            showToast('Halaman Rekap & Edit hanya dapat diakses oleh Admin.', 'warning');
+            tab = 'penilaian';
+        }
         state.activeTab = tab;
 
         const activeCls = 'bg-white text-indigo-700 shadow-sm';
@@ -703,6 +717,10 @@ ON CONFLICT (username) DO NOTHING;`;
     }
 
     async function seedQuestionsToSupabase() {
+        if (!isAdmin()) {
+            showToast('Hanya Admin yang dapat mengimpor atau mengubah data soal.', 'warning');
+            return;
+        }
         if (state.isSeeding) return;
         state.isSeeding = true;
         const buttons = [el.btnSeedData, el.btnSeedFromPenilai].filter(Boolean);
@@ -737,6 +755,10 @@ ON CONFLICT (username) DO NOTHING;`;
     }
 
     async function handleJsonFileUpload(file) {
+        if (!isAdmin()) {
+            showToast('Hanya Admin yang dapat mengunggah file update soal.', 'warning');
+            return;
+        }
         if (!file) return;
         try {
             const raw = await file.text();
@@ -1293,13 +1315,16 @@ ON CONFLICT (username) DO NOTHING;`;
                         ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">OK</span>'
                         : '<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-100 text-amber-800 border border-amber-300">Error Generasi</span>'
                     }
-                                <button type="button" data-edit-rekap="${rec.id}"
+                                ${isAdmin()
+                        ? `<button type="button" data-edit-rekap="${rec.id}"
                                     class="px-2 py-0.5 rounded-md text-[10px] font-semibold border transition ${rec.status_generasi !== 'ok'
-                        ? 'bg-amber-500 hover:bg-amber-600 text-white border-amber-600'
-                        : 'bg-white hover:bg-slate-100 text-slate-600 border-slate-300'
-                    }">
+                            ? 'bg-amber-500 hover:bg-amber-600 text-white border-amber-600'
+                            : 'bg-white hover:bg-slate-100 text-slate-600 border-slate-300'
+                        }">
                                     Edit Jawaban
-                                </button>
+                                </button>`
+                        : ''
+                    }
                             </div>
                             <div class="font-semibold text-slate-900 leading-snug">${escapeHtml(rec.pertanyaan)}</div>
                             <div class="mt-1.5">
@@ -1396,6 +1421,10 @@ ON CONFLICT (username) DO NOTHING;`;
     }
 
     function openEditAnswerModal(qid) {
+        if (!isAdmin()) {
+            showToast('Hanya Admin yang dapat mengedit jawaban chatbot.', 'warning');
+            return;
+        }
         const q = state.questions.find((item) => item.id === qid);
         if (!q) return;
         state.editingQuestionId = q.id;
@@ -1417,6 +1446,10 @@ ON CONFLICT (username) DO NOTHING;`;
 
     async function saveEditedAnswer(e) {
         e.preventDefault();
+        if (!isAdmin()) {
+            showToast('Hanya Admin yang dapat menyimpan perubahan jawaban.', 'warning');
+            return;
+        }
         if (!state.editingQuestionId) return;
         const newAnswer = el.editAnswerText.value.trim();
         const newStatus = el.editAnswerStatus.value;

@@ -140,33 +140,33 @@
             </div>
 
             <!-- Navigation Tabs -->
-            <nav class="flex items-center gap-1.5 bg-slate-100 p-1 rounded-xl">
-                <button id="navTabPenilaian" type="button"
-                    class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all">
-                    Lembar Penilaian
-                </button>
-                <button id="navTabRekap" type="button"
-                    class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all">
-                    Rekap &amp; Ekspor JSON
-                </button>
-            </nav>
+                <nav id="navTabsContainer" class="flex items-center gap-1.5 bg-slate-100 p-1 rounded-xl">
+                    <button id="navTabPenilaian" type="button"
+                        class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all">
+                        Lembar Penilaian
+                    </button>
+                    <button id="navTabRekap" type="button"
+                        class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all">
+                        Rekap &amp; Ekspor JSON
+                    </button>
+                </nav>
 
-            <!-- User & Connection Info -->
-            <div class="flex items-center gap-2.5 shrink-0">
-                <span id="dbStatusBadge"
-                    class="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200">
-                    <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-                    Supabase Terhubung
-                </span>
-                <div class="flex items-center gap-2 bg-slate-100 border border-slate-200 rounded-xl px-3 py-1.5">
-                    <div class="w-2 h-2 rounded-full bg-indigo-600"></div>
-                    <span id="activeUserBadge" class="text-xs sm:text-sm font-semibold text-slate-800">-</span>
+                <!-- User & Connection Info -->
+                <div class="flex items-center gap-2.5 shrink-0">
+                    <span id="dbStatusBadge"
+                        class="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                        Supabase Terhubung
+                    </span>
+                    <div class="flex items-center gap-2 bg-slate-100 border border-slate-200 rounded-xl px-3 py-1.5">
+                        <div class="w-2 h-2 rounded-full bg-indigo-600"></div>
+                        <span id="activeUserBadge" class="text-xs sm:text-sm font-semibold text-slate-800">-</span>
+                    </div>
+                    <button id="btnLogout" type="button"
+                        class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold text-rose-600 hover:bg-rose-50 border border-rose-200 transition">
+                        Keluar
+                    </button>
                 </div>
-                <button id="btnLogout" type="button"
-                    class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold text-rose-600 hover:bg-rose-50 border border-rose-200 transition">
-                    Keluar
-                </button>
-            </div>
         </div>
     </header>
 
@@ -564,7 +564,6 @@
                 </div>
 
                 <!-- Data Sync Panel -->
-                <div
                     class="lg:col-span-4 bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-col justify-between gap-4">
                     <div>
                         <h2 class="text-base font-bold text-slate-900">Sinkronisasi Data Supabase</h2>
@@ -771,7 +770,7 @@
         </div>
     </div>
 
-    <script src="scripts.js?v=20261210d"></script>
+    <script src="scripts.js?v=20261210e"></script>
 </body>
 
 </html>
