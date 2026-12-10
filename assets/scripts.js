@@ -101,8 +101,9 @@ ON CONFLICT (username) DO NOTHING;`;
             'dbSetupAlert', 'dbSetupAlertMsg', 'btnShowSqlFromAlert', 'btnOpenSetupModal',
             'loginForm', 'loginUsername', 'loginPassword', 'loginErrorBox', 'btnLoginSubmit',
             'penilaiView', 'emptyDatasetBanner', 'btnSeedFromPenilai',
-            'statTotal', 'statRelevan', 'statRelevanPct', 'statTidakRelevan', 'statTidakRelevanPct',
-            'statBelumDinilai', 'statProgressBar',
+            'statTotal', 'statRelevan', 'statTidakRelevan',
+            'statBelumDinilai', 'statProgressBar', 'statProgressPct',
+            'btnToggleFilterDropdown', 'filterDropdownPanel', 'filterChevron', 'activeFilterDot', 'btnResetFilters',
             'filterMatkul', 'filterStatus', 'filterGenerasi', 'searchInput', 'filteredCountLabel',
             'chkAllRelevan', 'chkAllTidakRelevan', 'btnAllBelumDinilai', 'toggleAutoSave',
             'btnSaveAll', 'unsavedBadge', 'questionsContainer',
@@ -826,16 +827,14 @@ ON CONFLICT (username) DO NOTHING;`;
             else belum++;
         });
 
-        const pct = (n) => (total > 0 ? Math.round((n / total) * 100) : 0);
         const donePct = total > 0 ? Math.round(((rel + non) / total) * 100) : 0;
 
-        el.statTotal.textContent = total;
-        el.statRelevan.textContent = rel;
-        el.statRelevanPct.textContent = `${pct(rel)}% dari total`;
-        el.statTidakRelevan.textContent = non;
-        el.statTidakRelevanPct.textContent = `${pct(non)}% dari total`;
-        el.statBelumDinilai.textContent = belum;
-        el.statProgressBar.style.width = `${donePct}%`;
+        if (el.statTotal) el.statTotal.textContent = total;
+        if (el.statRelevan) el.statRelevan.textContent = rel;
+        if (el.statTidakRelevan) el.statTidakRelevan.textContent = non;
+        if (el.statBelumDinilai) el.statBelumDinilai.textContent = belum;
+        if (el.statProgressBar) el.statProgressBar.style.width = `${donePct}%`;
+        if (el.statProgressPct) el.statProgressPct.textContent = `${donePct}%`;
     }
 
     function syncBulkCheckboxes(filtered) {
@@ -860,7 +859,18 @@ ON CONFLICT (username) DO NOTHING;`;
         }
     }
 
+    function updateActiveFilterIndicator() {
+        if (!el.activeFilterDot) return;
+        const hasFilter =
+            el.filterMatkul.value !== 'ALL' ||
+            el.filterStatus.value !== 'ALL' ||
+            el.filterGenerasi.value !== 'ALL' ||
+            el.searchInput.value.trim() !== '';
+        el.activeFilterDot.classList.toggle('hidden', !hasFilter);
+    }
+
     function renderQuestions() {
+        updateActiveFilterIndicator();
         const filtered = getFilteredQuestions();
         el.filteredCountLabel.textContent = filtered.length;
         syncBulkCheckboxes(filtered);
@@ -1523,7 +1533,40 @@ ON CONFLICT (username) DO NOTHING;`;
         el.navTabPenilaian.addEventListener('click', () => switchTab('penilaian'));
         el.navTabRekap.addEventListener('click', () => switchTab('rekap'));
 
-        // Filter & pencarian penilai
+        // Dropdown filter & pencarian penilai
+        if (el.btnToggleFilterDropdown && el.filterDropdownPanel) {
+            el.btnToggleFilterDropdown.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const isHidden = el.filterDropdownPanel.classList.toggle('hidden');
+                el.btnToggleFilterDropdown.setAttribute('aria-expanded', String(!isHidden));
+                if (el.filterChevron) {
+                    el.filterChevron.classList.toggle('rotate-180', !isHidden);
+                }
+            });
+
+            document.addEventListener('click', (e) => {
+                if (
+                    !el.filterDropdownPanel.classList.contains('hidden') &&
+                    !el.filterDropdownPanel.contains(e.target) &&
+                    !el.btnToggleFilterDropdown.contains(e.target)
+                ) {
+                    el.filterDropdownPanel.classList.add('hidden');
+                    el.btnToggleFilterDropdown.setAttribute('aria-expanded', 'false');
+                    if (el.filterChevron) el.filterChevron.classList.remove('rotate-180');
+                }
+            });
+        }
+
+        if (el.btnResetFilters) {
+            el.btnResetFilters.addEventListener('click', () => {
+                el.filterMatkul.value = 'ALL';
+                el.filterStatus.value = 'ALL';
+                el.filterGenerasi.value = 'ALL';
+                el.searchInput.value = '';
+                renderQuestions();
+            });
+        }
+
         [el.filterMatkul, el.filterStatus, el.filterGenerasi].forEach((node) => {
             node.addEventListener('change', renderQuestions);
         });
