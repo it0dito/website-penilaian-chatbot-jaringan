@@ -147,15 +147,15 @@ CREATE POLICY "Allow all penilaian_evaluasi"
     WITH CHECK (true);
 
 -- 7. Seed 3 Akun Penilai + 1 Akun Admin/Peneliti
--- Default password:
---   penilai1 / penilai123 (SHA-256: 60ee0c5020c37068112bfffca2e4d21f725a29b88619fc29890a1d5ef17bcee2)
---   penilai2 / penilai123 (SHA-256: 60ee0c5020c37068112bfffca2e4d21f725a29b88619fc29890a1d5ef17bcee2)
---   penilai3 / penilai123 (SHA-256: 60ee0c5020c37068112bfffca2e4d21f725a29b88619fc29890a1d5ef17bcee2)
---   admin    / admin123   (SHA-256: 240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9)
+-- Akun login:
+--   amnhidayat / amnhdosen (Penilai 1: Andi Muhammad Nur Hidayat)
+--   frsdjafar  / frsdmhs   (Penilai 2: Fatur Rizki S. Djafar)
+--   arqadri    / arqmhs    (Penilai 3: Ahmad Rifal Qadri)
+--   admin      / admin123  (Admin / Peneliti)
 INSERT INTO public.akun_penilai (username, password_hash, nama, role)
 VALUES
-    ('penilai1', '60ee0c5020c37068112bfffca2e4d21f725a29b88619fc29890a1d5ef17bcee2', 'Penilai 1', 'penilai_1'),
-    ('penilai2', '60ee0c5020c37068112bfffca2e4d21f725a29b88619fc29890a1d5ef17bcee2', 'Penilai 2', 'penilai_2'),
-    ('penilai3', '60ee0c5020c37068112bfffca2e4d21f725a29b88619fc29890a1d5ef17bcee2', 'Penilai 3', 'penilai_3'),
-    ('admin',    '240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9', 'Admin / Peneliti', 'admin')
+    ('amnhidayat', '2bef84d2faa6f2c96dc3cf840f671e1333cc75e20638bca1f42874a50cfce4dc', 'Andi Muhammad Nur Hidayat', 'penilai_1'),
+    ('frsdjafar',  'e6941e67114037eee0e2e08565dc83c790bb7161f052c33016581ff3a5e3a46c', 'Fatur Rizki S. Djafar', 'penilai_2'),
+    ('arqadri',    'c7a01e5582ae83d590d326303777013d15dacac3dc84092d0d863e6df79952ee', 'Ahmad Rifal Qadri', 'penilai_3'),
+    ('admin',      '240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9', 'Admin / Peneliti', 'admin')
 ON CONFLICT (username) DO NOTHING;

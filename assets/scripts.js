@@ -69,10 +69,10 @@ CREATE POLICY "Allow all penilaian_evaluasi" ON public.penilaian_evaluasi FOR AL
 
 INSERT INTO public.akun_penilai (username, password_hash, nama, role)
 VALUES
-    ('penilai1', '60ee0c5020c37068112bfffca2e4d21f725a29b88619fc29890a1d5ef17bcee2', 'Penilai 1', 'penilai_1'),
-    ('penilai2', '60ee0c5020c37068112bfffca2e4d21f725a29b88619fc29890a1d5ef17bcee2', 'Penilai 2', 'penilai_2'),
-    ('penilai3', '60ee0c5020c37068112bfffca2e4d21f725a29b88619fc29890a1d5ef17bcee2', 'Penilai 3', 'penilai_3'),
-    ('admin',    '240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9', 'Admin / Peneliti', 'admin')
+    ('amnhidayat', '2bef84d2faa6f2c96dc3cf840f671e1333cc75e20638bca1f42874a50cfce4dc', 'Andi Muhammad Nur Hidayat', 'penilai_1'),
+    ('frsdjafar',  'e6941e67114037eee0e2e08565dc83c790bb7161f052c33016581ff3a5e3a46c', 'Fatur Rizki S. Djafar', 'penilai_2'),
+    ('arqadri',    'c7a01e5582ae83d590d326303777013d15dacac3dc84092d0d863e6df79952ee', 'Ahmad Rifal Qadri', 'penilai_3'),
+    ('admin',      '240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9', 'Admin / Peneliti', 'admin')
 ON CONFLICT (username) DO NOTHING;`;
 
     // State aplikasi
@@ -656,7 +656,7 @@ ON CONFLICT (username) DO NOTHING;`;
         // Prioritaskan /data_pertanyaan.json (dibangun dinamis oleh server.js) lalu fallback ke hasil_evaluasi_query.json
         const bust = Date.now();
         const candidates = [
-                `/data_pertanyaan.json?t=${bust}`,
+            `/data_pertanyaan.json?t=${bust}`,
             `./data_pertanyaan.json?t=${bust}`,
             `/hasil_evaluasi_query.json?t=${bust}`,
             `../hasil_evaluasi_query.json?t=${bust}`
@@ -864,7 +864,7 @@ ON CONFLICT (username) DO NOTHING;`;
 
         const adminNotice = isReadOnlyAdmin
             ? `<div class="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-amber-900 text-xs sm:text-sm font-medium">
-                Anda sedang login sebagai <strong>Admin / Peneliti</strong>. Mode penilaian khusus akun <code>penilai1</code>, <code>penilai2</code>, dan <code>penilai3</code>. Buka tab <strong>Rekap &amp; Ekspor JSON</strong> untuk melihat semua penilaian dan mengunduh JSON.
+                Anda sedang login sebagai <strong>Admin / Peneliti</strong>. Mode penilaian khusus akun penilai (<code>amnhidayat</code>, <code>frsdjafar</code>, dan <code>arqadri</code>). Buka tab <strong>Rekap &amp; Ekspor JSON</strong> untuk melihat semua penilaian dan mengunduh JSON.
                </div>`
             : '';
 
