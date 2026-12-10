@@ -64,69 +64,82 @@ function serveFile(res, filePath) {
     });
 }
 
-    function handleRequest(req, res) {
-        const host = (req.headers && req.headers.host) || `localhost:${PORT}`;
-        const reqUrl = new URL(req.url || '/', `http://${host}`);
-        const pathname = decodeURIComponent(reqUrl.pathname);
+function handleRequest(req, res) {
+    const host = (req.headers && req.headers.host) || `localhost:${PORT}`;
+    const reqUrl = new URL(req.url || '/', `http://${host}`);
+    const pathname = decodeURIComponent(reqUrl.pathname);
 
-        if (pathname === '/api/config') {
-            return sendJson(res, 200, {
-                supabaseUrl: env.SUPABASE_URL || '',
-                supabasePublishableKey: env.SUPABASE_PUBLISHABLE_KEY || '',
+    if (pathname === '/api/config') {
+        return sendJson(res, 200, {
+            supabaseUrl: env.SUPABASE_URL || '',
+            supabasePublishableKey: env.SUPABASE_PUBLISHABLE_KEY || '',
             source: process.env.VERCEL ? 'vercel-env' : '.env'
-            });
-        }
+        });
+    }
 
-        if (pathname === '/hasil_evaluasi_query.json') {
-            return serveFile(res, path.join(ROOT_DIR, 'hasil_evaluasi_query.json'));
-        }
+    if (pathname === '/hasil_evaluasi_query.json') {
+        return serveFile(res, path.join(ROOT_DIR, 'hasil_evaluasi_query.json'));
+    }
 
-        if (pathname === '/data_pertanyaan.json' || pathname === '/assets/data_pertanyaan.json') {
-            const rawEvalPath = path.join(ROOT_DIR, 'hasil_evaluasi_query.json');
-            if (fs.existsSync(rawEvalPath)) {
-                try {
-                    const parsed = JSON.parse(fs.readFileSync(rawEvalPath, 'utf-8'));
-                    const items = Array.isArray(parsed.detail_pengujian_dalam_domain)
-                        ? parsed.detail_pengujian_dalam_domain
-                        : [];
-                    const mapped = items.map((x, idx) => ({
+    if (pathname === '/data_pertanyaan.json' || pathname === '/assets/data_pertanyaan.json') {
+        const rawEvalPath = path.join(ROOT_DIR, 'hasil_evaluasi_query.json');
+        if (fs.existsSync(rawEvalPath)) {
+            try {
+                const parsed = JSON.parse(fs.readFileSync(rawEvalPath, 'utf-8'));
+                const inDomain = Array.isArray(parsed.detail_pengujian_dalam_domain)
+                    ? parsed.detail_pengujian_dalam_domain
+                    : [];
+                const boundary = Array.isArray(parsed.detail_pengujian_boundary)
+                    ? parsed.detail_pengujian_boundary
+                    : [];
+                const mapped = [
+                    ...inDomain.map((x, idx) => ({
                         kode_soal: x.id,
                         urutan: idx + 1,
                         matkul: x.kategori || 'Umum',
                         pertanyaan: x.pertanyaan || '',
                         jawaban: x.jawaban_chatbot || '',
                         status_generasi: x.status || 'ok'
-                    }));
-                    return sendJson(res, 200, mapped);
-                } catch (err) {
-                    console.error('Gagal parse hasil_evaluasi_query.json:', err.message);
-                }
+                    })),
+                    ...boundary.map((x, idx) => ({
+                        kode_soal: x.id,
+                        urutan: inDomain.length + idx + 1,
+                        matkul: x.kategori || x.jenis_kueri || 'Boundary (Di Luar Domain)',
+                        pertanyaan: x.pertanyaan || '',
+                        jawaban: x.jawaban_chatbot || '',
+                        status_generasi: x.status || 'ok'
+                    }))
+                ];
+                return sendJson(res, 200, mapped);
+            } catch (err) {
+                console.error('Gagal parse hasil_evaluasi_query.json:', err.message);
             }
         }
+    }
 
-        if (pathname === '/supabase_schema.sql') {
-            return serveFile(res, path.join(ROOT_DIR, 'supabase_schema.sql'));
-        }
+    if (pathname === '/supabase_schema.sql') {
+        return serveFile(res, path.join(ROOT_DIR, 'supabase_schema.sql'));
+    }
 
-        // Serve assets at root (/) or /assets/*
-        let relPath = pathname === '/' ? 'index.html' : pathname.replace(/^\/+/, '');
-        if (relPath.startsWith('assets/')) {
-            relPath = relPath.slice('assets/'.length);
-        }
+    // Serve assets at root (/) or /assets/*
+    let relPath = pathname === '/' ? 'index.html' : pathname.replace(/^\/+/, '');
+    if (relPath.startsWith('assets/')) {
+        relPath = relPath.slice('assets/'.length);
+    }
 
-        const safeTarget = path.normalize(path.join(ASSETS_DIR, relPath));
-        if (!safeTarget.startsWith(ASSETS_DIR)) {
-            res.writeHead(403, { 'Content-Type': 'text/plain; charset=utf-8' });
-            res.end('403 Forbidden');
-            return;
-        }
+    const safeTarget = path.normalize(path.join(ASSETS_DIR, relPath));
+    if (!safeTarget.startsWith(ASSETS_DIR)) {
+        res.writeHead(403, { 'Content-Type': 'text/plain; charset=utf-8' });
+        res.end('403 Forbidden');
+        return;
+    }
 
-        if (fs.existsSync(safeTarget) && fs.statSync(safeTarget).isFile()) {
-            return serveFile(res, safeTarget);
-        }
+    if (fs.existsSync(safeTarget) && fs.statSync(safeTarget).isFile()) {
+        return serveFile(res, safeTarget);
+    }
 
-        // Fallback to index.html
-        serveFile(res, path.join(ASSETS_DIR, 'index.html'));
+    // Fallback to index.html
+    serveFile(res, path.join(ASSETS_DIR, 'index.html'));
 }
 
 // Export request handler untuk Vercel (@vercel/node)
