@@ -103,6 +103,7 @@ ON CONFLICT (username) DO NOTHING;`;
             'penilaiView', 'emptyDatasetBanner', 'btnSeedFromPenilai',
             'statTotal', 'statRelevan', 'statRelevanPct', 'statTidakRelevan', 'statTidakRelevanPct',
             'statBelumDinilai', 'statProgressBar',
+            'btnToggleFilterDropdown', 'filterDropdownPanel', 'filterChevron',
             'filterMatkul', 'filterStatus', 'filterGenerasi', 'searchInput', 'filteredCountLabel',
             'chkAllRelevan', 'chkAllTidakRelevan', 'btnAllBelumDinilai', 'toggleAutoSave',
             'btnSaveAll', 'unsavedBadge', 'questionsContainer',
@@ -1522,6 +1523,17 @@ ON CONFLICT (username) DO NOTHING;`;
         el.btnLogout.addEventListener('click', logout);
         el.navTabPenilaian.addEventListener('click', () => switchTab('penilaian'));
         el.navTabRekap.addEventListener('click', () => switchTab('rekap'));
+
+        // Toggle dropdown filter & aksi cepat
+        if (el.btnToggleFilterDropdown && el.filterDropdownPanel) {
+            el.btnToggleFilterDropdown.addEventListener('click', () => {
+                const isHidden = el.filterDropdownPanel.classList.toggle('hidden');
+                el.btnToggleFilterDropdown.setAttribute('aria-expanded', String(!isHidden));
+                if (el.filterChevron) {
+                    el.filterChevron.classList.toggle('rotate-180', !isHidden);
+                }
+            });
+        }
 
         // Filter & pencarian penilai
         [el.filterMatkul, el.filterStatus, el.filterGenerasi].forEach((node) => {
