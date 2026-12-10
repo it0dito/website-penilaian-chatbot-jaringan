@@ -577,6 +577,15 @@
                             class="w-full px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition">
                             Import / Sinkronkan 71 Soal ke Supabase
                         </button>
+                        <label for="fileUploadJson"
+                            class="w-full px-4 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-900 text-xs font-semibold transition flex items-center justify-center gap-1.5 cursor-pointer">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+                            </svg>
+                            <span>Upload File JSON Update (.json)</span>
+                            <input id="fileUploadJson" type="file" accept=".json,application/json" class="hidden" />
+                        </label>
                         <button id="btnShowSqlFromRekap" type="button"
                             class="w-full px-4 py-2 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs font-semibold transition">
                             Lihat Script SQL Supabase
@@ -587,44 +596,108 @@
 
             <!-- Rekap Table Filters & Table -->
             <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-                <div class="p-4 border-b border-slate-200 grid grid-cols-1 sm:grid-cols-3 gap-3 bg-slate-50/70">
-                    <select id="rekapFilterMatkul"
-                        class="px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
-                        <option value="ALL">Semua Mata Kuliah</option>
-                    </select>
-                    <select id="rekapFilterRelevansi"
-                        class="px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
-                        <option value="ALL">Semua Hasil Relevansi</option>
-                        <option value="Relevan">Relevansi Akhir: Relevan</option>
-                        <option value="Tidak Relevan">Relevansi Akhir: Tidak Relevan</option>
-                        <option value="Belum Dinilai">Relevansi Akhir: Belum Dinilai</option>
-                    </select>
-                    <input id="rekapSearch" type="search" placeholder="Cari matkul / pertanyaan / jawaban..."
-                        class="px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-                </div>
+                    <div
+                        class="p-4 border-b border-slate-200 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 bg-slate-50/70">
+                        <select id="rekapFilterMatkul"
+                            class="px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            <option value="ALL">Semua Mata Kuliah</option>
+                        </select>
+                        <select id="rekapFilterRelevansi"
+                            class="px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            <option value="ALL">Semua Hasil Relevansi</option>
+                            <option value="Relevan">Relevansi Akhir: Relevan</option>
+                            <option value="Tidak Relevan">Relevansi Akhir: Tidak Relevan</option>
+                            <option value="Belum Dinilai">Relevansi Akhir: Belum Dinilai</option>
+                        </select>
+                        <select id="rekapFilterGenerasi"
+                            class="px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            <option value="ALL">Semua Jawaban (OK &amp; Error)</option>
+                            <option value="ok">Hanya Jawaban Valid (OK)</option>
+                            <option value="error">Hanya Error Generasi</option>
+                        </select>
+                        <input id="rekapSearch" type="search" placeholder="Cari matkul / pertanyaan / jawaban..."
+                            class="px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                    </div>
 
-                <div class="overflow-x-auto">
-                    <table class="w-full text-left border-collapse">
-                        <thead>
-                            <tr
-                                class="bg-slate-100 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-600">
-                                <th class="py-3 px-4 w-14">No</th>
-                                <th class="py-3 px-4 w-44">Matkul</th>
-                                <th class="py-3 px-4 min-w-[260px]">Pertanyaan &amp; Jawaban</th>
-                                <th class="py-3 px-3 text-center w-32">Penilai 1</th>
-                                <th class="py-3 px-3 text-center w-32">Penilai 2</th>
-                                <th class="py-3 px-3 text-center w-32">Penilai 3</th>
-                                <th class="py-3 px-4 text-center w-36">Relevansi</th>
-                            </tr>
-                        </thead>
-                        <tbody id="rekapTableBody" class="divide-y divide-slate-200 text-xs sm:text-sm"></tbody>
-                    </table>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr
+                                    class="bg-slate-100 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-600">
+                                    <th class="py-3 px-4 w-14">No</th>
+                                    <th class="py-3 px-4 w-44">Matkul</th>
+                                    <th class="py-3 px-4 min-w-[260px]">Pertanyaan &amp; Jawaban</th>
+                                    <th class="py-3 px-3 text-center w-32">Penilai 1</th>
+                                    <th class="py-3 px-3 text-center w-32">Penilai 2</th>
+                                    <th class="py-3 px-3 text-center w-32">Penilai 3</th>
+                                    <th class="py-3 px-4 text-center w-36">Relevansi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="rekapTableBody" class="divide-y divide-slate-200 text-xs sm:text-sm"></tbody>
+                        </table>
+                    </div>
                 </div>
-            </div>
 
         </section>
 
     </main>
+
+    <!-- ==================== MODAL: EDIT JAWABAN CHATBOT ==================== -->
+    <div id="editAnswerModal"
+        class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div
+            class="bg-white rounded-2xl max-w-3xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-slate-200">
+            <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between">
+                <div>
+                    <h3 class="text-base font-bold text-slate-900">Edit Jawaban Chatbot</h3>
+                    <p id="editAnswerMeta" class="text-xs text-slate-500 mt-0.5">-</p>
+                </div>
+                <button id="btnCloseEditModal" type="button"
+                    class="p-2 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+            <form id="editAnswerForm" class="p-6 overflow-y-auto space-y-4">
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5">
+                    <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1">Pertanyaan</div>
+                    <p id="editAnswerQuestion" class="text-sm font-semibold text-slate-900"></p>
+                </div>
+                <div>
+                    <label for="editAnswerStatus"
+                        class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                        Status Generasi Jawaban
+                    </label>
+                    <select id="editAnswerStatus"
+                        class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        <option value="ok">Jawaban Valid (OK)</option>
+                        <option value="error">Error Generasi</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="editAnswerText"
+                        class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                        Jawaban Chatbot (Mendukung Markdown &amp; Tabel)
+                    </label>
+                    <textarea id="editAnswerText" rows="10" required
+                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                        placeholder="Masukkan jawaban chatbot yang sudah diperbaiki..."></textarea>
+                </div>
+                <div class="pt-2 flex items-center justify-end gap-2">
+                    <button id="btnCancelEditModal" type="button"
+                        class="px-4 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700">
+                        Batal
+                    </button>
+                    <button id="btnSaveEditAnswer" type="submit"
+                        class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold shadow-sm">
+                        Simpan Perubahan ke Supabase
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
 
     <!-- ==================== MODAL: JSON PREVIEW ==================== -->
     <div id="jsonPreviewModal"
