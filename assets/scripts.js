@@ -98,7 +98,7 @@ ON CONFLICT (username) DO NOTHING;`;
         const ids = [
             'toastContainer', 'navbar', 'navTabsContainer', 'navTabPenilaian', 'navTabRekap', 'dbStatusBadge',
             'activeUserBadge', 'btnLogout', 'loginView', 'loginConnDot', 'loginConnText',
-            'dbSetupAlert', 'dbSetupAlertMsg', 'btnShowSqlFromAlert', 'btnOpenSetupModal',
+            'dbSetupAlert', 'dbSetupAlertMsg', 'btnShowSqlFromAlert',
             'loginForm', 'loginUsername', 'loginPassword', 'loginErrorBox', 'btnLoginSubmit',
             'penilaiView', 'emptyDatasetBanner', 'btnSeedFromPenilai',
             'statTotal', 'statRelevan', 'statRelevanPct', 'statTidakRelevan', 'statTidakRelevanPct',
@@ -1649,39 +1649,39 @@ ON CONFLICT (username) DO NOTHING;`;
         el.btnModalCopyJson.addEventListener('click', copyExportJson);
         el.btnModalDownloadJson.addEventListener('click', downloadExportJson);
 
-        [el.btnOpenSetupModal, el.btnShowSqlFromAlert, el.btnShowSqlFromRekap].forEach((btn) => {
-            if (btn) btn.addEventListener('click', openSqlModal);
-        });
-        el.btnCloseSqlModal.addEventListener('click', () => el.sqlSetupModal.classList.add('hidden'));
-        el.btnCopySql.addEventListener('click', async () => {
-            try {
-                await navigator.clipboard.writeText(el.sqlSetupContent.textContent);
-                showToast('Script SQL berhasil disalin ke clipboard!', 'success');
-            } catch (err) {
-                showToast(`Gagal menyalin SQL: ${err.message}`, 'error');
-            }
-        });
-    }
+            [el.btnShowSqlFromAlert, el.btnShowSqlFromRekap].forEach((btn) => {
+                if (btn) btn.addEventListener('click', openSqlModal);
+            });
+            el.btnCloseSqlModal.addEventListener('click', () => el.sqlSetupModal.classList.add('hidden'));
+            el.btnCopySql.addEventListener('click', async () => {
+                try {
+                    await navigator.clipboard.writeText(el.sqlSetupContent.textContent);
+                    showToast('Script SQL berhasil disalin ke clipboard!', 'success');
+                } catch (err) {
+                    showToast(`Gagal menyalin SQL: ${err.message}`, 'error');
+                }
+            });
+        }
 
     // ==================== BOOTSTRAP ====================
 
     async function init() {
-        cacheElements();
-        bindEvents();
+                cacheElements();
+                bindEvents();
 
-        try {
-            await initSupabase();
-            const schemaReady = await checkDatabaseSchema();
-            const savedUser = restoreSession();
-            if (schemaReady && savedUser) {
-                state.user = savedUser;
-                await enterApp();
+                try {
+                    await initSupabase();
+                    const schemaReady = await checkDatabaseSchema();
+                    const savedUser = restoreSession();
+                    if (schemaReady && savedUser) {
+                        state.user = savedUser;
+                        await enterApp();
+                    }
+                } catch (err) {
+                    setConnectionStatus('error', err.message);
+                    showToast(err.message, 'error');
+                }
             }
-        } catch (err) {
-            setConnectionStatus('error', err.message);
-            showToast(err.message, 'error');
-        }
-    }
 
     document.addEventListener('DOMContentLoaded', init);
-})();
+    }) ();
