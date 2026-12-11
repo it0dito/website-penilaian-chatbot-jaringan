@@ -75,12 +75,15 @@ VALUES
     ('admin',      '240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9', 'Admin / Peneliti', 'admin')
 ON CONFLICT (username) DO NOTHING;`;
 
+    const PAGE_SIZE = 20;
+
     // State aplikasi
     const state = {
         supabase: null,
         user: null,
         activeTab: 'penilaian', // 'penilaian' | 'rekap'
         questions: [],
+        currentPage: 1,
         myRatings: new Map(), // pertanyaan_id -> { status_penilaian, catatan }
         unsavedIds: new Set(),
         rawViewIds: new Set(),
@@ -106,7 +109,7 @@ ON CONFLICT (username) DO NOTHING;`;
             'btnToggleFilterDropdown', 'filterDropdownPanel', 'filterChevron',
             'filterMatkul', 'filterStatus', 'filterGenerasi', 'searchInput', 'filteredCountLabel',
             'chkAllRelevan', 'chkAllTidakRelevan', 'btnAllBelumDinilai', 'toggleAutoSave',
-            'btnSaveAll', 'unsavedBadge', 'questionsContainer',
+            'btnSaveAll', 'unsavedBadge', 'questionsContainer', 'paginationContainer',
             'rekapView', 'rekapP1Pct', 'rekapP1Count', 'rekapP1Detail',
             'rekapP2Pct', 'rekapP2Count', 'rekapP2Detail',
             'rekapP3Pct', 'rekapP3Count', 'rekapP3Detail',
@@ -565,6 +568,7 @@ ON CONFLICT (username) DO NOTHING;`;
     async function loadPenilaiWorkspace() {
         try {
             state.questions = await fetchAllQuestions();
+            state.currentPage = 1;
             state.myRatings.clear();
             state.unsavedIds.clear();
 
@@ -870,6 +874,7 @@ ON CONFLICT (username) DO NOTHING;`;
         const container = el.questionsContainer;
 
         if (state.questions.length === 0) {
+            if (el.paginationContainer) el.paginationContainer.classList.add('hidden');
             container.innerHTML = `
                 <div class="bg-white rounded-2xl p-10 text-center border border-slate-200 text-slate-500 text-sm">
                     Belum ada data pertanyaan di Supabase. Klik tombol <strong>Import Data ke Supabase</strong> di atas.
@@ -878,6 +883,7 @@ ON CONFLICT (username) DO NOTHING;`;
         }
 
         if (filtered.length === 0) {
+            if (el.paginationContainer) el.paginationContainer.classList.add('hidden');
             container.innerHTML = `
                 <div class="bg-white rounded-2xl p-10 text-center border border-slate-200 text-slate-500 text-sm">
                     Tidak ada pertanyaan yang cocok dengan filter saat ini.
@@ -885,13 +891,20 @@ ON CONFLICT (username) DO NOTHING;`;
             return;
         }
 
+        const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+        if (state.currentPage > totalPages) state.currentPage = totalPages;
+        if (state.currentPage < 1) state.currentPage = 1;
+
+        const startIdx = (state.currentPage - 1) * PAGE_SIZE;
+        const pageItems = filtered.slice(startIdx, startIdx + PAGE_SIZE);
+
         const adminNotice = isReadOnlyAdmin
             ? `<div class="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-amber-900 text-xs sm:text-sm font-medium">
                 Anda sedang login sebagai <strong>Admin / Peneliti</strong>. Mode penilaian khusus akun penilai (<code>amnhidayat</code>, <code>frsdjafar</code>, dan <code>arqadri</code>). Buka tab <strong>Rekap &amp; Ekspor JSON</strong> untuk melihat semua penilaian dan mengunduh JSON.
                </div>`
             : '';
 
-        const cardsHtml = filtered
+        const cardsHtml = pageItems
             .map((q) => {
                 const status = getRatingStatus(q.id);
                 const note = getRatingNote(q.id);
@@ -993,6 +1006,74 @@ ON CONFLICT (username) DO NOTHING;`;
             .join('');
 
         container.innerHTML = adminNotice + cardsHtml;
+        renderPagination(filtered.length, startIdx, pageItems.length, totalPages);
+    }
+
+    function renderPagination(totalFiltered, startIdx, shownCount, totalPages) {
+        if (!el.paginationContainer) return;
+        if (totalFiltered === 0) {
+            el.paginationContainer.classList.add('hidden');
+            return;
+        }
+
+        const fromNum = startIdx + 1;
+        const toNum = startIdx + shownCount;
+        const remaining = Math.max(0, totalFiltered - toNum);
+        const nextBatchCount = Math.min(PAGE_SIZE, remaining);
+
+        const pageButtons = Array.from({ length: totalPages }, (_, i) => i + 1)
+            .map((p) => {
+                const active = p === state.currentPage;
+                return `<button type="button" data-page-num="${p}"
+                    class="w-8 h-8 rounded-lg text-xs font-bold transition ${active
+                        ? 'bg-indigo-600 text-white shadow-sm'
+                        : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                    }">${p}</button>`;
+            })
+            .join('');
+
+        const prevDisabled = state.currentPage <= 1;
+        const nextDisabled = state.currentPage >= totalPages;
+
+        el.paginationContainer.classList.remove('hidden');
+        el.paginationContainer.innerHTML = `
+            <div class="text-xs sm:text-sm text-slate-600">
+                Menampilkan soal <strong>${fromNum}&ndash;${toNum}</strong> dari <strong>${totalFiltered}</strong> soal
+                <span class="text-slate-400">(Halaman ${state.currentPage} dari ${totalPages})</span>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-center gap-2">
+                <button type="button" data-page-nav="prev" ${prevDisabled ? 'disabled' : ''}
+                    class="px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold transition ${prevDisabled
+                ? 'bg-slate-50 text-slate-400 cursor-not-allowed'
+                : 'bg-white text-slate-700 hover:bg-slate-100'
+            }">
+                    &larr; 20 Sebelumnya
+                </button>
+
+                <div class="flex items-center gap-1">${pageButtons}</div>
+
+                <button type="button" data-page-nav="next" ${nextDisabled ? 'disabled' : ''}
+                    class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold shadow-sm transition ${nextDisabled
+                ? 'bg-slate-100 text-slate-400 border border-slate-200 cursor-not-allowed'
+                : 'bg-indigo-600 hover:bg-indigo-700 text-white'
+            }">
+                    ${nextDisabled
+                ? 'Semua Soal Selesai Ditampilkan'
+                : `Lanjut ${nextBatchCount} Soal Berikutnya &rarr;`
+            }
+                </button>
+            </div>
+        `;
+    }
+
+    function goToQuestionPage(page) {
+        state.currentPage = page;
+        renderQuestions();
+        if (el.questionsContainer) {
+            const topY = Math.max(0, el.questionsContainer.offsetTop - 165);
+            window.scrollTo({ top: topY, behavior: 'smooth' });
+        }
     }
 
     function renderChoiceButton(qid, value, label, isSelected, disabledAttr) {
@@ -1537,9 +1618,33 @@ ON CONFLICT (username) DO NOTHING;`;
 
         // Filter & pencarian penilai
         [el.filterMatkul, el.filterStatus, el.filterGenerasi].forEach((node) => {
-            node.addEventListener('change', renderQuestions);
+            node.addEventListener('change', () => {
+                state.currentPage = 1;
+                renderQuestions();
+            });
         });
-        el.searchInput.addEventListener('input', renderQuestions);
+        el.searchInput.addEventListener('input', () => {
+            state.currentPage = 1;
+            renderQuestions();
+        });
+
+        // Pagination controls (20 soal per halaman)
+        if (el.paginationContainer) {
+            el.paginationContainer.addEventListener('click', (e) => {
+                const pageBtn = e.target.closest('[data-page-num]');
+                if (pageBtn) {
+                    goToQuestionPage(Number(pageBtn.dataset.pageNum));
+                    return;
+                }
+                const navBtn = e.target.closest('[data-page-nav]');
+                if (!navBtn || navBtn.disabled) return;
+                if (navBtn.dataset.pageNav === 'prev') {
+                    goToQuestionPage(state.currentPage - 1);
+                } else if (navBtn.dataset.pageNav === 'next') {
+                    goToQuestionPage(state.currentPage + 1);
+                }
+            });
+        }
 
         // Checklist semua relevan / tidak relevan / belum dinilai
         el.chkAllRelevan.addEventListener('change', (e) => {
@@ -1649,39 +1754,39 @@ ON CONFLICT (username) DO NOTHING;`;
         el.btnModalCopyJson.addEventListener('click', copyExportJson);
         el.btnModalDownloadJson.addEventListener('click', downloadExportJson);
 
-            [el.btnShowSqlFromAlert, el.btnShowSqlFromRekap].forEach((btn) => {
-                if (btn) btn.addEventListener('click', openSqlModal);
-            });
-            el.btnCloseSqlModal.addEventListener('click', () => el.sqlSetupModal.classList.add('hidden'));
-            el.btnCopySql.addEventListener('click', async () => {
-                try {
-                    await navigator.clipboard.writeText(el.sqlSetupContent.textContent);
-                    showToast('Script SQL berhasil disalin ke clipboard!', 'success');
-                } catch (err) {
-                    showToast(`Gagal menyalin SQL: ${err.message}`, 'error');
-                }
-            });
-        }
+        [el.btnShowSqlFromAlert, el.btnShowSqlFromRekap].forEach((btn) => {
+            if (btn) btn.addEventListener('click', openSqlModal);
+        });
+        el.btnCloseSqlModal.addEventListener('click', () => el.sqlSetupModal.classList.add('hidden'));
+        el.btnCopySql.addEventListener('click', async () => {
+            try {
+                await navigator.clipboard.writeText(el.sqlSetupContent.textContent);
+                showToast('Script SQL berhasil disalin ke clipboard!', 'success');
+            } catch (err) {
+                showToast(`Gagal menyalin SQL: ${err.message}`, 'error');
+            }
+        });
+    }
 
     // ==================== BOOTSTRAP ====================
 
     async function init() {
-                cacheElements();
-                bindEvents();
+        cacheElements();
+        bindEvents();
 
-                try {
-                    await initSupabase();
-                    const schemaReady = await checkDatabaseSchema();
-                    const savedUser = restoreSession();
-                    if (schemaReady && savedUser) {
-                        state.user = savedUser;
-                        await enterApp();
-                    }
-                } catch (err) {
-                    setConnectionStatus('error', err.message);
-                    showToast(err.message, 'error');
-                }
+        try {
+            await initSupabase();
+            const schemaReady = await checkDatabaseSchema();
+            const savedUser = restoreSession();
+            if (schemaReady && savedUser) {
+                state.user = savedUser;
+                await enterApp();
             }
+        } catch (err) {
+            setConnectionStatus('error', err.message);
+            showToast(err.message, 'error');
+        }
+    }
 
     document.addEventListener('DOMContentLoaded', init);
-    }) ();
+})();
